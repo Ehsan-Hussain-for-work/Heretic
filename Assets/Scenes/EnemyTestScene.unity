@@ -379,10 +379,42 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3722405182657794361, guid: 921cc3e62d3de794a8f77525a90f6667, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 23f13999777bfd74ebd59272c509bad0, type: 2}
+    - target: {fileID: -1527614881612994136, guid: 921cc3e62d3de794a8f77525a90f6667, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0a21425f251bd9e4382264fc1459e75e, type: 2}
+    - target: {fileID: -1526964690268444965, guid: 921cc3e62d3de794a8f77525a90f6667, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2582130d8bc4173438972dd26a93dda2, type: 2}
     - target: {fileID: 919132149155446097, guid: 921cc3e62d3de794a8f77525a90f6667, type: 3}
       propertyPath: m_Name
       value: megumin@T-Pose
       objectReference: {fileID: 0}
+    - target: {fileID: 5742066667910392887, guid: 921cc3e62d3de794a8f77525a90f6667, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d12598630b6bea74fac421c0632d2ca0, type: 2}
+    - target: {fileID: 8003028576119023140, guid: 921cc3e62d3de794a8f77525a90f6667, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3fcca93fe16e0374cbeb3819112a7cf7, type: 2}
+    - target: {fileID: 8417361359673230750, guid: 921cc3e62d3de794a8f77525a90f6667, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 31ca78b533205b643bc50de649fbc152, type: 2}
+    - target: {fileID: 8510132731797305157, guid: 921cc3e62d3de794a8f77525a90f6667, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 235d74edcb2b492488e20aaad796e00d, type: 2}
+    - target: {fileID: 8662654272577283544, guid: 921cc3e62d3de794a8f77525a90f6667, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f49296c307c04cc40b7b0a195ed9442c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -709,12 +741,12 @@ Animator:
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 86ec800766d8f004e9479822290861d7, type: 3}
   m_Controller: {fileID: 9100000, guid: 5caa07b9c57da2f47bd8900c280a23be, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
+  m_CullingMode: 1
+  m_UpdateMode: 1
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
+  m_AnimatePhysics: 1
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
