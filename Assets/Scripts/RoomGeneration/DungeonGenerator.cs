@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection.Metadata;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class DungeonGenerator : MonoBehaviour
@@ -33,13 +34,28 @@ public class DungeonGenerator : MonoBehaviour
         Instance = this;
         genRooms = new List<DungeonPart>();
 
+        // Generate and position all rooms.
         Gen();
 
-        //loop might be unnecessary
+        // Fill all unused doorways.
         foreach (DungeonPart room in genRooms)
         {
             room.FillEmptyDoors();
         }
+
+        // Register each room's NavMesh.
+        foreach (DungeonPart room in genRooms)
+        {
+            room.InitializeNavMesh();
+        }
+
+        // Enable enemies.
+        foreach (DungeonPart room in genRooms)
+        {
+            room.EnableEnemies();
+        }
+
+        // Mark generation as complete.
         isGen = true;
     }
 

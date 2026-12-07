@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.AI.Navigation;
+using UnityEngine.AI;
 
 public class DungeonPart : MonoBehaviour
 {
@@ -97,5 +99,39 @@ public class DungeonPart : MonoBehaviour
                 }
             }
         });
+    }
+
+    public void EnableEnemies()
+    {
+        // Get every Transform in this room, including inactive children.
+        Transform[] children = GetComponentsInChildren<Transform>(true);
+
+        foreach (Transform child in children)
+        {
+            if (child.CompareTag("Enemy"))
+            {
+                child.gameObject.SetActive(true);
+            }
+        }
+    }
+
+    public void InitializeNavMesh()
+    {
+        NavMeshSurface[] surfaces =
+            GetComponentsInChildren<NavMeshSurface>(true);
+
+        foreach (NavMeshSurface surface in surfaces)
+        {
+            if (surface.navMeshData == null)
+            {
+                Debug.LogWarning(
+                    "No NavMeshData assigned to: " + surface.name
+                );
+
+                continue;
+            }
+
+            surface.AddData();
+        }
     }
 }
