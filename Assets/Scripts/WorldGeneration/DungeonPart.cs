@@ -110,6 +110,7 @@ public class DungeonPart : MonoBehaviour
         {
             if (child.CompareTag("Enemy"))
             {
+                ScoreManager.Instance.AddEnemy();
                 child.gameObject.SetActive(true);
             }
         }
