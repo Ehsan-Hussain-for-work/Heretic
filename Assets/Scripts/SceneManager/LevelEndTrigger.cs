@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 // When the player enters it, save the score and load the End scene.
 public class LevelEndTrigger : MonoBehaviour
 {
-    [SerializeField] private string endSceneName = "EndScene";
+    [SerializeField] private string nextSceneName;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -16,6 +16,30 @@ public class LevelEndTrigger : MonoBehaviour
         // to be destroyed together with the rest of SampleScene
         ScoreManager.Instance.SaveFinalScore();
 
-        SceneManager.LoadScene(endSceneName);
+        LoadNextScene();
+
+    }
+
+    private void LoadNextScene()
+    {
+        int currentSceneNum = SceneManager.GetActiveScene().buildIndex;
+        int nextSceneNum = currentSceneNum + 1;
+        int sceneLimit = SceneManager.sceneCountInBuildSettings;
+
+        if (nextSceneName != null)
+        {
+            //loads the next scene by name
+            SceneManager.LoadScene(nextSceneName);
+        }
+        else if (nextSceneNum < sceneLimit)
+        {
+            //loads the next scene by its number in Build Settings 
+            SceneManager.LoadScene(nextSceneNum);
+        }
+        else
+        {
+            //To prevent crashes, reloads the same scene
+            SceneManager.LoadScene(currentSceneNum);
+        }
     }
 }

@@ -16,9 +16,6 @@ public class DungeonGenerator : MonoBehaviour
     [SerializeField]
     private List<GameObject> specialRooms; //rooms with unique probabilities (boss rooms probably)
 
-    //! [SerializeField] //"Lethal Company fire exit"? (Might delete)
-    //! private List<GameObject> alternateEntrances;
-
     [SerializeField]
     private int RoomNum = 10; //total num of rooms
 
@@ -74,8 +71,6 @@ public class DungeonGenerator : MonoBehaviour
 
                 if (genRoom.TryGetComponent<DungeonPart>(out DungeonPart dungeonPart))
                 {
-                    //? Needs to be implemented or is for multiplayer 
-                    //dungeonPart.Spawn(true);
                     genRooms.Add(dungeonPart);
                 }
                 //Debug.Log("Room added to generation list: " + dungeonPart.name);
@@ -129,10 +124,6 @@ public class DungeonGenerator : MonoBehaviour
                 {
                     if (dungeonPart.HasAvailableEntry(out Transform room2Entry))
                     {
-                        //*genRooms.Add(dungeonPart);
-                        //Debug.Log("Aligning new room: " + newGenRoom.name);
-                        //TODO alignedDoor.transform.position = room1Entry.position;
-                        //TODO alignedDoor.transform.rotation = room2Entry.rotation;
                         AlignRooms(
                             newGenRoom.transform,
                             room1Entry,
@@ -172,12 +163,6 @@ public class DungeonGenerator : MonoBehaviour
             Vector3.up
         );
 
-        //* room2.TransformPoint(room2Entry.position);
-        //* room2.eulerAngles = new Vector3(
-        //*     room2.eulerAngles.x,
-        //*     room2.eulerAngles.y + angle,
-        //*     room2.eulerAngles.z
-        //* ); //room2 faces room1 (eulerAngles = X Y Z angles in 3D degrees rotation)
         room2.Rotate(Vector3.up, angle);
 
         //calcs the diff between room1 & room2
