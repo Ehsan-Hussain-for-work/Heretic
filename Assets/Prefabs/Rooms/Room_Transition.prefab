@@ -1960,8 +1960,6 @@ MonoBehaviour:
     m_Bits: 64
   barricade: {fileID: 3047906635841870617, guid: d2ec93c3cb87f124094e49c3c7d9eab7, type: 3}
   entries:
-  - {fileID: 0}
-  - {fileID: 0}
   - {fileID: 482180108323798521}
   colliders:
   - {fileID: 1038174352600363315}

@@ -14,7 +14,7 @@ public class DungeonGenerator : MonoBehaviour
     private List<GameObject> rooms; //rooms that can spawn
 
     [SerializeField]
-    private List<GameObject> specialRooms; //rooms with unique probabilities (boss rooms probably)
+    private GameObject finalRoom; //rooms with unique probabilities (boss rooms probably)
 
     [SerializeField]
     private int RoomNum = 10; //total num of rooms
@@ -107,7 +107,6 @@ public class DungeonGenerator : MonoBehaviour
 
                 GameObject newGenRoom;
 
-                //TODO: when bosses are ready
                 // if (specialRooms.Count > 0)
                 // {
 

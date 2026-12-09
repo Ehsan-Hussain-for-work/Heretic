@@ -26,20 +26,27 @@ public class LevelEndTrigger : MonoBehaviour
         int nextSceneNum = currentSceneNum + 1;
         int sceneLimit = SceneManager.sceneCountInBuildSettings;
 
-        if (nextSceneName != null)
+        Debug.Log("currentSceneNum: " + currentSceneNum);
+        Debug.Log("nextSceneNum: " + nextSceneNum);
+        Debug.Log("sceneLimit: " + sceneLimit);
+
+        if (nextSceneName != null && nextSceneName != "")
         {
             //loads the next scene by name
             SceneManager.LoadScene(nextSceneName);
+            Debug.Log("nextSceneName was trynna load");
         }
-        else if (nextSceneNum < sceneLimit)
+        else if (nextSceneNum > 0 && nextSceneNum < sceneLimit)
         {
             //loads the next scene by its number in Build Settings 
             SceneManager.LoadScene(nextSceneNum);
+            Debug.Log("nextSceneNum was trynna load");
         }
         else
         {
             //To prevent crashes, reloads the same scene
             SceneManager.LoadScene(currentSceneNum);
+            Debug.Log("currentSceneNum was trynna load");
         }
     }
 }
