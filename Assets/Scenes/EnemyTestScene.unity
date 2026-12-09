@@ -739,10 +739,10 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1489468783}
   m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 86ec800766d8f004e9479822290861d7, type: 3}
+  m_Avatar: {fileID: 9000000, guid: 921cc3e62d3de794a8f77525a90f6667, type: 3}
   m_Controller: {fileID: 9100000, guid: 5caa07b9c57da2f47bd8900c280a23be, type: 2}
-  m_CullingMode: 1
-  m_UpdateMode: 1
+  m_CullingMode: 0
+  m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -766,7 +766,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AIController
   Waypoints: []
   Player: {fileID: 1536006112}
-  AttackRange: 100
+  AttackRange: 10
   PlayerLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -775,14 +775,14 @@ MonoBehaviour:
   rightHandTransform: {fileID: 0}
   rightLegTransform: {fileID: 0}
   viewDistance: 10
-  viewAngle: 90
+  viewAngle: 190
   eyeHeight: 1.6
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   playerMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   visionPersistence: 0.5
   health: 100
   isDead: 0
@@ -807,11 +807,11 @@ NavMeshAgent:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1489468783}
   m_Enabled: 1
-  m_AgentTypeID: -334000983
+  m_AgentTypeID: 1479372276
   m_Radius: 0.5
   m_Speed: 3.5
   m_Acceleration: 8
-  avoidancePriority: 50
+  avoidancePriority: 99
   m_AngularSpeed: 120
   m_StoppingDistance: 10
   m_AutoTraverseOffMeshLink: 1
@@ -857,6 +857,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 949039318554537602, guid: 1fbef369f3765a5458c4bdc403a849c5, type: 3}
+      propertyPath: avoidancePriority
+      value: 99
+      objectReference: {fileID: 0}
     - target: {fileID: 1448101513879068745, guid: 1fbef369f3765a5458c4bdc403a849c5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.672
@@ -897,6 +901,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4333479982009153792, guid: 1fbef369f3765a5458c4bdc403a849c5, type: 3}
+      propertyPath: viewAngle
+      value: 190
+      objectReference: {fileID: 0}
     - target: {fileID: 8618444061754801093, guid: 1fbef369f3765a5458c4bdc403a849c5, type: 3}
       propertyPath: m_Name
       value: Skelly
@@ -914,6 +922,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4456034261184171955, guid: 40baaeed361c9d04d89b8a192ea7718a, type: 3}
+      propertyPath: avoidancePriority
+      value: 99
+      objectReference: {fileID: 0}
     - target: {fileID: 4937858500614762607, guid: 40baaeed361c9d04d89b8a192ea7718a, type: 3}
       propertyPath: m_Name
       value: BomberSkelly
@@ -958,6 +970,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7352054228050694906, guid: 40baaeed361c9d04d89b8a192ea7718a, type: 3}
+      propertyPath: viewAngle
+      value: 190
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -974,6 +990,14 @@ PrefabInstance:
     - target: {fileID: 2581758489824623204, guid: dcada39b8aa57144abfb0640356b6eeb, type: 3}
       propertyPath: m_Name
       value: Knight
+      objectReference: {fileID: 0}
+    - target: {fileID: 4846934929424604995, guid: dcada39b8aa57144abfb0640356b6eeb, type: 3}
+      propertyPath: viewAngle
+      value: 190
+      objectReference: {fileID: 0}
+    - target: {fileID: 6560543637072274974, guid: dcada39b8aa57144abfb0640356b6eeb, type: 3}
+      propertyPath: avoidancePriority
+      value: 99
       objectReference: {fileID: 0}
     - target: {fileID: 6921696507380066141, guid: dcada39b8aa57144abfb0640356b6eeb, type: 3}
       propertyPath: m_LocalPosition.x
