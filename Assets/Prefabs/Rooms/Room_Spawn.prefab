@@ -1994,7 +1994,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6584915555585008381}
   - component: {fileID: 7602556813915982686}
-  - component: {fileID: 2781765673745265053}
   m_Layer: 6
   m_Name: Room_Spawn
   m_TagString: Untagged
@@ -2053,19 +2052,6 @@ MonoBehaviour:
   colliders:
   - {fileID: 1038174352600363315}
   barricadeOffset: 1.125
---- !u!114 &2781765673745265053
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8909904628086460913}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8839530d0ebc72409c13ae126960bcc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
-  finalDoor: {fileID: 1155247067137372506}
 --- !u!1 &9169756676215078749
 GameObject:
   m_ObjectHideFlags: 0
@@ -2415,11 +2401,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d2ec93c3cb87f124094e49c3c7d9eab7, type: 3}
---- !u!1 &1155247067137372506 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3047906635841870617, guid: d2ec93c3cb87f124094e49c3c7d9eab7, type: 3}
-  m_PrefabInstance: {fileID: 4198504915722693187}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5004133113336709521 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9166608049812909010, guid: d2ec93c3cb87f124094e49c3c7d9eab7, type: 3}
