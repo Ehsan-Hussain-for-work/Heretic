@@ -58,7 +58,7 @@ public class DungeonGenerator : MonoBehaviour
 
     private void Gen()
     {
-        for (int i = 0; i < RoomNum; i++)
+        for (int i = 0; i <= RoomNum; i++)
         {
             if (genRooms.Count < 1)
             {
@@ -151,6 +151,95 @@ public class DungeonGenerator : MonoBehaviour
                 }
             }
         }
+
+        GenerateFinalRoom();
+    }
+
+    private void GenerateFinalRoom()
+    {
+        if (finalRoom == null)
+        {
+            Debug.LogWarning("No final room assigned!");
+            return;
+        }
+
+        DungeonPart randGenRoom = null;
+        Transform room1Entry = null;
+
+        int totalRetry = 100;
+        int retryIndex = 0;
+
+        // Find an existing room with an available doorway.
+        while (randGenRoom == null && retryIndex < totalRetry)
+        {
+            int randLinkIndex = Random.Range(0, genRooms.Count);
+
+            DungeonPart testRoom = genRooms[randLinkIndex];
+
+            if (testRoom.HasAvailableEntry(out room1Entry))
+            {
+                randGenRoom = testRoom;
+                break;
+            }
+
+            retryIndex++;
+        }
+
+        if (randGenRoom == null || room1Entry == null)
+        {
+            Debug.LogWarning("Could not find an available doorway for the final room.");
+            return;
+        }
+
+        // Instantiate the final room.
+        GameObject newGenRoom = Instantiate(
+            finalRoom,
+            transform.position,
+            transform.rotation
+        );
+
+        if (newGenRoom.TryGetComponent<DungeonPart>(out DungeonPart dungeonPart))
+        {
+            if (dungeonPart.HasAvailableEntry(out Transform room2Entry))
+            {
+                // Align the final room with the selected doorway.
+                AlignRooms(
+                    newGenRoom.transform,
+                    room1Entry,
+                    room2Entry
+                );
+
+                // Check whether the final room intersects another room.
+                if (CheckIntersection(dungeonPart))
+                {
+                    dungeonPart.UnusedEntry(room2Entry);
+                    randGenRoom.UnusedEntry(room1Entry);
+
+                    RetryPlacement(newGenRoom);
+                    return;
+                }
+
+                // Successfully positioned.
+                genRooms.Add(dungeonPart);
+
+                Debug.Log("Final room successfully generated: " + newGenRoom.name);
+            }
+            else
+            {
+                randGenRoom.UnusedEntry(room1Entry);
+
+                Destroy(newGenRoom);
+
+                Debug.LogWarning("Final room has no available entry points.");
+            }
+        }
+        else
+        {
+            randGenRoom.UnusedEntry(room1Entry);
+            Destroy(newGenRoom);
+
+            Debug.LogWarning("Final room does not have a DungeonPart component.");
+        }
     }
 
     private void AlignRooms(Transform room2, Transform room1Entry, Transform room2Entry)
@@ -209,69 +298,68 @@ public class DungeonGenerator : MonoBehaviour
     //might need a better safety feature
     private void RetryPlacement(GameObject item)
     {
-        DungeonPart randGenRoom = null;
-        Transform room1Entry = null;
-        int totalRetry = 100;
-        int retryIndex = 0;
-
-        while (randGenRoom == null && retryIndex < totalRetry) //no infinite loop
+        if (!item.TryGetComponent<DungeonPart>(out DungeonPart dungeonPart))
         {
-            int randLinkIndex = Random.Range(0, genRooms.Count /*- 1*/);
+            Destroy(item);
+            return;
+        }
+
+        int totalRetry = 100;
+        for (int i = 0; i < totalRetry; i++)
+        {
+            DungeonPart randGenRoom = null;
+            Transform room1Entry = null;
+
+            // Find an existing room with an available entry.
+            int randLinkIndex = Random.Range(0, genRooms.Count);
 
             DungeonPart testRoom = genRooms[randLinkIndex];
 
             if (testRoom.HasAvailableEntry(out room1Entry))
             {
                 randGenRoom = testRoom;
+            }
+
+            if (randGenRoom == null || room1Entry == null)
+            {
+                continue;
+            }
+
+            // Find an available entry in the new room.
+            if (!dungeonPart.HasAvailableEntry(out Transform room2Entry))
+            {
+                randGenRoom.UnusedEntry(room1Entry);
                 break;
             }
-            retryIndex++;
-        }
 
-        if (randGenRoom == null || room1Entry == null)
-        {
-            Debug.LogWarning("No available room entry points to retry.");
+            // Align the rooms.
+            AlignRooms(
+                item.transform,
+                room1Entry,
+                room2Entry
+            );
 
-            Destroy(item);
-            return;
-        }
-
-        if (item.TryGetComponent<DungeonPart>(out DungeonPart dungeonPart))
-        {
-            if (dungeonPart.HasAvailableEntry(out Transform room2Entry))
+            // Check for intersections.
+            if (CheckIntersection(dungeonPart))
             {
-                //TODO when doors can be used
-                // door.transform.position = room1Entry.transform.position;
-                // door.transform.rotation = room1Entry.transform.rotation;
-                AlignRooms(
-                    item.transform,
-                    room1Entry,
-                    room2Entry
-                );
+                // Release both reserved entries.
+                dungeonPart.UnusedEntry(room2Entry);
+                randGenRoom.UnusedEntry(room1Entry);
 
-                if (CheckIntersection(dungeonPart))
-                {
-                    //apparently this'll prevent retries on bad rooms
-                    genRooms.Remove(dungeonPart);
-
-                    dungeonPart.UnusedEntry(room2Entry);
-                    randGenRoom.UnusedEntry(room1Entry);
-
-                    RetryPlacement(item);
-                }
+                continue;
             }
-        }
 
-        if (!CheckIntersection(dungeonPart))
-        {
+            // Placement successful.
             if (!genRooms.Contains(dungeonPart))
             {
                 genRooms.Add(dungeonPart);
             }
+
+            return;
         }
+
+        Debug.LogWarning("Could not successfully place room: " + item.name);
+
+        Destroy(item);
     }
-
-    public List<DungeonPart> GetDungeonParts() => genRooms;
-
-    public bool IsGen() => isGen;
 }
