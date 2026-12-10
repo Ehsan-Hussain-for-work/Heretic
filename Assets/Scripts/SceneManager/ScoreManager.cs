@@ -27,6 +27,8 @@ public class ScoreManager : MonoBehaviour
     [SerializeField]
     public GameObject finalDoor;
 
+    private bool trackingStarted = false;
+    private bool doorUnlocked = false;
 
 
     // Awake runs before any Start(), so Instance is ready before coins need it
@@ -45,48 +47,41 @@ public class ScoreManager : MonoBehaviour
         Instance = this;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (enemyCount == 0)
+        if (trackingStarted && enemyCount <= 0 && !doorUnlocked)
         {
+            doorUnlocked = true;
+
+            Debug.Log("All enemies dead. Door open.");
+
             Destroy(finalDoor);
         }
     }
 
-
-    // Called by coins when they're collected
-    public void AddScore(int amount)
+    public void AddEnemy()
     {
-        Score += amount;
+        enemyCount++;
 
-
-        // Print the new total to the Console window
-        Debug.Log("Score: " + Score);
+        Debug.Log("Enemies added to the count: " + enemyCount);
     }
 
-    public void AddEnemy(int newEnemy = 1)
+    public void LoseEnemy()
     {
-        enemyCount += newEnemy;
+        if (enemyCount <= 0)
+        {
+            return;
+        }
 
+        enemyCount--;
 
-        // Print the new total to the Console window
-        Debug.Log("Enemies added: " + enemyCount);
-    }
-
-    public void LoseEnemy(int killedEnemy = 1)
-    {
-        enemyCount -= killedEnemy;
-
-
-        // Print the new total to the Console window
         Debug.Log("Enemies left: " + enemyCount);
     }
 
-    // Called just before we leave the level
-    public void SaveFinalScore()
+    public void TrackEnemies()
     {
-        FinalScore = Score;
-    }
+        trackingStarted = true;
 
+        Debug.Log("Total num of enemies: " + enemyCount);
+    }
 }
