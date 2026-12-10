@@ -35,7 +35,7 @@ public class AIAnimationController : MonoBehaviour
         if (aiController.CheckHandsCollision(out objectHit, "Player"))
         {
             PlayerHealth playerHealth = objectHit.GetComponentInParent<PlayerHealth>();
-            if (playerHealth != null) { playerHealth.TakeDamage(aiController.damage); }
+            if (playerHealth != null) { playerHealth.TakeDamage(aiController.damage, transform); }
         }
     }
 
@@ -45,7 +45,7 @@ public class AIAnimationController : MonoBehaviour
         if (aiController.CheckLegCollision(out objectHit, "Player"))
         {
             PlayerHealth playerHealth = objectHit.GetComponentInParent<PlayerHealth>();
-            if (playerHealth != null) { playerHealth.TakeDamage(aiController.damage + 5); }
+            if (playerHealth != null) { playerHealth.TakeDamage(aiController.damage + 5, transform); }
         }
     }
 

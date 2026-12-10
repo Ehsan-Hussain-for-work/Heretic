@@ -6,9 +6,31 @@ public class PlayerHealth : MonoBehaviour
     public int maxHealth = 100;
     public int health { get; private set; }
 
+    [SerializeField] private float blockAngle = 120f;
+    public float LastBlockedTime { get; private set; } = -999f;
+    private PlayerController controller;
+
     void Start()
     {
         health = maxHealth;
+        controller = GetComponent<PlayerController>();
+    }
+
+    public void TakeDamage(int damage, Transform attacker)
+    {
+        if (attacker != null && controller != null && controller.IsBlocking)
+        {
+            Vector3 toAttacker = attacker.position - transform.position;
+            toAttacker.y = 0f;
+
+            if (Vector3.Angle(transform.forward, toAttacker) <= blockAngle / 2f)
+            {
+                damage = Mathf.CeilToInt(damage / 2f);
+                LastBlockedTime = Time.time;
+            }
+        }
+
+        TakeDamage(damage);
     }
 
     public void TakeDamage(int damage)

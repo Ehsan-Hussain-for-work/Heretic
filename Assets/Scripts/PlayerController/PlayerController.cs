@@ -30,6 +30,9 @@ public class PlayerController : MonoBehaviour
     private float blockTimer;
     private float swordTimer;
 
+    private float blockCooldown = 2f;
+    private float blockCooldownTimer;
+
     private bool isGrounded;
     private bool jumpRequested;
 
@@ -45,6 +48,9 @@ public class PlayerController : MonoBehaviour
 
     public bool BlockActive => blockActive;
     public bool SwordActive => swordActive;
+    public bool IsBlocking => blockTimer > 0;
+    public float BlockCooldownRemaining => blockCooldownTimer;
+    public float BlockCooldown => blockCooldown;
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -76,15 +82,19 @@ public class PlayerController : MonoBehaviour
                 animator.SetBool("swordActive", false);
         }
 
+        if (blockCooldownTimer > 0)
+            blockCooldownTimer -= Time.deltaTime;
+
         if (blockActive && swordActive)
             return;
 
         bool busy = blockTimer > 0 || swordTimer > 0;
 
-        if (blockActive && !busy)
+        if (blockActive && !busy && blockCooldownTimer <= 0)
         {
             animator.SetBool("blockActive", true);
             blockTimer = blockDuration;
+            blockCooldownTimer = blockCooldown;
         }
 
         if (swordActive && !busy)
