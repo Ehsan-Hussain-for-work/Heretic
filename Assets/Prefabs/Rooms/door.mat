@@ -23,17 +23,17 @@ Material:
   m_Name: door
   m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
   m_Parent: {fileID: 2100000, guid: d1976e25a97694443a91cfd4be00325d, type: 2}
-  m_ModifiedSerializedProperties: 16
+  m_ModifiedSerializedProperties: 18
   m_ValidKeywords:
   - _DETAIL_MULX2
-  - _METALLICSPECGLOSSMAP
   - _OCCLUSIONMAP
   - _PARALLAXMAP
+  - _SPECULAR_SETUP
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 2000
+  m_CustomRenderQueue: 1992
   stringTagMap:
     RenderType: Opaque
   disabledShaderPasses:
@@ -62,10 +62,13 @@ Material:
     m_Floats:
     - _AlphaClip: 0
     - _AlphaToMask: 0
-    - _DetailNormalMapScale: 0.53
-    - _Parallax: 0.0426
+    - _DetailNormalMapScale: 0.9
+    - _OcclusionStrength: 0.774
+    - _Parallax: 0.0055
+    - _QueueOffset: -8
     - _ReceiveShadows: 1
-    - _Smoothness: 0.05
+    - _Smoothness: 0
+    - _WorkflowMode: 0
     m_Colors:
     - _BaseColor: {r: 0.4339623, g: 0.27729914, b: 0.19896758, a: 0.8901961}
     - _Color: {r: 0.43396226, g: 0.2772991, b: 0.19896755, a: 0.8901961}
