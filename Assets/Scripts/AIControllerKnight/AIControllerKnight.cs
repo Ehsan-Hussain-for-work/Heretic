@@ -188,7 +188,6 @@ public class AIControllerKnight : MonoBehaviour
         aiAnimationController.animator.SetFloat("CharacterSpeed", 0f);
         aiAnimationController.animator.SetTrigger("doDeath");
 
-        ScoreManager.Instance.LoseEnemy();
         Destroy(gameObject, 5f);
     }
 

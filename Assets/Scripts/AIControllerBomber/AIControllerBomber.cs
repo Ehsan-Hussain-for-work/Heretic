@@ -95,7 +95,6 @@ public class AIControllerBomber : MonoBehaviour
                 aiAnimationController.animator.SetTrigger("doExplosion");
                 Agent.isStopped = true;
 
-                ScoreManager.Instance.LoseEnemy();
                 explosionEffect.Play();
                 Destroy(gameObject, 1.5f); // Destroy the bomber after 1.5 second
             }
@@ -245,8 +244,6 @@ public class AIControllerBomber : MonoBehaviour
         aiAnimationController.animator.SetFloat("CharacterSpeed", 0f);
         aiAnimationController.animator.SetTrigger("doDeath");
 
-        ScoreManager.Instance.LoseEnemy();
         Destroy(gameObject, 5f);
     }
-
 }
