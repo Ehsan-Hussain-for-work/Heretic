@@ -801,7 +801,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8c8b6520fca0a141a2619ca7c65aa81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOver
-  canvasGroup: {fileID: 0}
+  canvasGroup: {fileID: 601349988}
 --- !u!1 &772981156
 GameObject:
   m_ObjectHideFlags: 0
