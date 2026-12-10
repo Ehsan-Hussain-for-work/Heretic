@@ -39,16 +39,8 @@ public class AttackStateMegumin : IState
         {
             lastAttackTime = Time.time;
             
-            int num = Random.Range(0, 2); // Randomly choose between kick and punch
-
-            if (num == 0)
-            {
-                aiController.aiAnimationController.animator.SetTrigger("doKick");                
-            }
-            else
-            {
-                aiController.aiAnimationController.animator.SetTrigger("doAttack");            
-            }
+             aiController.aiAnimationController.animator.SetTrigger("doAttack");                
+            
         }
     }
 
