@@ -7,7 +7,7 @@ public class GameOver : MonoBehaviour
 
     private void Awake()
     {
-        Hide();
+        Show();
     }
 
     public void Show()
@@ -34,8 +34,7 @@ public class GameOver : MonoBehaviour
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(PlayerHealth.PreviousSceneBuildIndex);
     }
 
     public void MainMenu()

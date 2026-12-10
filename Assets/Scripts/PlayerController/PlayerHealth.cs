@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
+    public static int PreviousSceneBuildIndex { get; private set; }
+
     public int maxHealth = 100;
     public int health { get; private set; }
 
@@ -26,9 +28,8 @@ public class PlayerHealth : MonoBehaviour
     void Die()
     {
         Debug.Log("Player died!");
+        PreviousSceneBuildIndex = SceneManager.GetActiveScene().buildIndex;
         gameObject.SetActive(false);
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
         SceneManager.LoadScene("GameOver");
     }
 }
