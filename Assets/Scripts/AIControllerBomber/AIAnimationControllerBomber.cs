@@ -36,7 +36,7 @@ public class AIAnimationControllerBomber : MonoBehaviour
         if (aiController.CheckBombExplosionAreaCollision(out objectHit, "Player"))
         {
             PlayerHealth playerHealth = objectHit.GetComponentInParent<PlayerHealth>();
-            if (playerHealth != null) { playerHealth.TakeDamage(aiController.damage); }
+            if (playerHealth != null) { playerHealth.TakeDamage(aiController.damage, transform); }
         }
         return false;
     }

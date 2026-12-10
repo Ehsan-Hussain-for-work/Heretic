@@ -17,7 +17,7 @@ public class HealthUI : MonoBehaviour
 
     [Header("Block Cooldown")]
     [SerializeField] private TextMeshProUGUI blockText;
-    [SerializeField] private float blockDuration = 0.8f;
+    [SerializeField] private float blockedFlashTime = 0.5f;
 
     private PlayerController playerController;
 
@@ -28,9 +28,7 @@ public class HealthUI : MonoBehaviour
     private float enemyCountTimer;
 
     private bool wasSwinging;
-    private bool wasBlocking;
     private float swingTimer;
-    private float blockTimer;
 
     void Update()
     {
@@ -91,7 +89,7 @@ public class HealthUI : MonoBehaviour
         if (count != lastEnemyCount)
         {
             lastEnemyCount = count;
-            enemyCountText.text = $"Enemies: {count}";
+            enemyCountText.text = $"Enemies Alive: {count}";
         }
     }
 
@@ -100,21 +98,30 @@ public class HealthUI : MonoBehaviour
         if (playerController == null || playerController.animator == null) return;
 
         bool swinging = playerController.animator.GetBool("swordActive");
-        bool blocking = playerController.animator.GetBool("blockActive");
+        bool blocking = playerController.IsBlocking;
 
         if (swinging && !wasSwinging) swingTimer = swingDuration;
-        if (blocking && !wasBlocking) blockTimer = blockDuration;
 
         wasSwinging = swinging;
-        wasBlocking = blocking;
 
         swingTimer = swinging ? Mathf.Max(swingTimer - Time.deltaTime, 0f) : 0f;
-        blockTimer = blocking ? Mathf.Max(blockTimer - Time.deltaTime, 0f) : 0f;
 
-        bool busy = swinging || blocking;
+        DrawCooldown(swingText, swingTimer, swinging || blocking, "Swing");
+        DrawBlock();
+    }
 
-        DrawCooldown(swingText, swingTimer, busy, "Swing");
-        DrawCooldown(blockText, blockTimer, busy, "Block");
+    private void DrawBlock()
+    {
+        if (blockText == null) return;
+
+        float remaining = playerController.BlockCooldownRemaining;
+
+        if (playerHealth != null && Time.time - playerHealth.LastBlockedTime < blockedFlashTime)
+            blockText.text = "Blocked!";
+        else if (remaining > 0f)
+            blockText.text = $"Block {remaining:0.0}s";
+        else
+            blockText.text = "Block ready";
     }
 
     private void DrawCooldown(TextMeshProUGUI label, float remaining, bool busy, string name)
