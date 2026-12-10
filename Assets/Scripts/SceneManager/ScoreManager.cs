@@ -71,7 +71,7 @@ public class ScoreManager : MonoBehaviour
 
 
         // Print the new total to the Console window
-        Debug.Log("Enemies left: " + enemyCount);
+        Debug.Log("Enemies added: " + enemyCount);
     }
 
     public void LoseEnemy(int killedEnemy = 1)
