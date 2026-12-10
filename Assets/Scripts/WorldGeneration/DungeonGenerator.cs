@@ -52,6 +52,9 @@ public class DungeonGenerator : MonoBehaviour
             room.EnableEnemies();
         }
 
+        // Start enemy tracking.
+        ScoreManager.Instance.TrackEnemies();
+
         // Mark generation as complete.
         isGen = true;
     }

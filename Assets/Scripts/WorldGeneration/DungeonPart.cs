@@ -103,7 +103,6 @@ public class DungeonPart : MonoBehaviour
 
     public void EnableEnemies()
     {
-        // Get every Transform in this room, including inactive children.
         Transform[] children = GetComponentsInChildren<Transform>(true);
 
         foreach (Transform child in children)
@@ -111,6 +110,7 @@ public class DungeonPart : MonoBehaviour
             if (child.CompareTag("Enemy"))
             {
                 ScoreManager.Instance.AddEnemy();
+
                 child.gameObject.SetActive(true);
             }
         }

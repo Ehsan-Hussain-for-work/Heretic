@@ -11095,6 +11095,7 @@ GameObject:
   - component: {fileID: 1365230563051009594}
   - component: {fileID: 9046314222828542147}
   - component: {fileID: 5825134896075381614}
+  - component: {fileID: 5832126277966985989}
   m_Layer: 7
   m_Name: BomberSkelly
   m_TagString: Enemy
@@ -11296,6 +11297,18 @@ CapsuleCollider:
   m_Height: 3
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &5832126277966985989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4937858500614762607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba5db4ae197777541a86eda594f77139, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCounter
 --- !u!1 &5072434342794789454
 GameObject:
   m_ObjectHideFlags: 0
