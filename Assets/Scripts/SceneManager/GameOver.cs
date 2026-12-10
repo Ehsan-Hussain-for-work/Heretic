@@ -41,7 +41,7 @@ public class GameOver : MonoBehaviour
     public void MainMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene("StartMenu");
     }
 
     public void QuitGame()
@@ -49,8 +49,8 @@ public class GameOver : MonoBehaviour
         Application.Quit();
     }
 
-// Start is called once before the first execution of Update after the MonoBehaviour is created
-void Start()
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
     {
 
 
@@ -59,6 +59,6 @@ void Start()
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 }
