@@ -27,6 +27,8 @@ public class PlayerHealth : MonoBehaviour
     {
         Debug.Log("Player died!");
         gameObject.SetActive(false);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         SceneManager.LoadScene("GameOver");
     }
 }

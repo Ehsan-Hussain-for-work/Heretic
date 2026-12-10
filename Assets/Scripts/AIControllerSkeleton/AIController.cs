@@ -51,7 +51,7 @@ public class AIController : MonoBehaviour
         aiAnimationController = GetComponent<AIAnimationController>();
         // Animator = GetComponent<Animator>(); // Commented out since we're not using animations
 
-                 StateMachine = new StateMachine();
+        StateMachine = new StateMachine();
         StateMachine.AddState(new IdleState(this));
         StateMachine.AddState(new Roamingstate(this));
         StateMachine.AddState(new ChaseState(this));
@@ -106,7 +106,7 @@ public class AIController : MonoBehaviour
                 return true;
             }
         }
-    
+
 
         // If recently seen, still count as visible
         bool recentlySeen = Time.time - lastSeenTime < visionPersistence;
@@ -209,6 +209,7 @@ public class AIController : MonoBehaviour
         aiAnimationController.animator.SetFloat("CharacterSpeed", 0f);
         aiAnimationController.animator.SetTrigger("doDeath");
 
+        ScoreManager.Instance.LoseEnemy();
         Destroy(gameObject, 5f);
     }
 
