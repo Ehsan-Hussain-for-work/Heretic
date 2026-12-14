@@ -2620,9 +2620,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e21b452854fe474c8fd37fcb8decff6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseScreen
+  pauseCanvas: {fileID: 5891702539827139949}
 --- !u!4 &5397310387906830206 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9016638989999336847, guid: 671e3066659c6da449829c826ad75f98, type: 3}
+  m_PrefabInstance: {fileID: 4019058391810749169}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5891702539827139949 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7351308830426752924, guid: 671e3066659c6da449829c826ad75f98, type: 3}
   m_PrefabInstance: {fileID: 4019058391810749169}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4198504915722693187

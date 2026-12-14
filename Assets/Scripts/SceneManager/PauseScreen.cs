@@ -3,11 +3,14 @@ using UnityEngine.SceneManagement;
 
 public class PauseScreen : MonoBehaviour
 {
-    private Canvas canvas;
+    [SerializeField] private GameObject pauseCanvas;
+
     private KeyCode pauseKey = KeyCode.Space;
+    bool isPaused = false;
+
     void Start()
     {
-        canvas = GameObject.FindWithTag("PauseScreen").GetComponent<Canvas>();
+        pauseCanvas.SetActive(false);
     }
 
     void Update()
@@ -18,28 +21,19 @@ public class PauseScreen : MonoBehaviour
         }
     }
 
-    private void ShowHidePauseScreen()
+    public void ShowHidePauseScreen()
     {
-        //canvasGroup.alpha = 1f;
-        //canvasGroup.interactable = true;
-        //canvasGroup.blocksRaycasts = true;
-
-        canvas.SetActive(!canvas.activeSelf);
-        Time.timeScale = (Time.timeScale == 0f) ? 1f : 0f;
-        Cursor.lockState = (Cursor.lockState == CursorLockMode.Locked) ? CursorLockMode.None : CursorLockMode.None;
-        Cursor.visible = !Cursor.visible;
-    }
-
-    private void Hide()
-    {
-        //canvasGroup.alpha = 0f;
-        //canvasGroup.interactable = false;
-        //canvasGroup.blocksRaycasts = false;
+        isPaused = !pauseCanvas.activeSelf;
+        pauseCanvas.SetActive(isPaused);
+        Time.timeScale = (isPaused) ? 0f : 1f;
+        Cursor.lockState = (isPaused) ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = isPaused;
     }
 
     public void MainMenu()
     {
         Time.timeScale = 1f;
+
         SceneManager.LoadScene("StartMenu");
     }
 }
