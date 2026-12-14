@@ -130,11 +130,12 @@ public class PlayerController : MonoBehaviour
         if (!Input.GetKey(KeyCode.W) && !Input.GetKey(KeyCode.S) && !Input.GetKey(KeyCode.A) && !Input.GetKey(KeyCode.D))
         {
             moveSpeed = 0f;
-        } else
+        }
+        else
         {
             moveSpeed = 6f;
         }
-            animator.SetFloat("playerSpeed", moveSpeed);
+        animator.SetFloat("playerSpeed", moveSpeed);
         ReadInput();
         HandleCombat();
     }
