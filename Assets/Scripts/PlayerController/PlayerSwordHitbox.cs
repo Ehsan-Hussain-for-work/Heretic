@@ -33,44 +33,55 @@ public class PlayerSwordHitbox : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Enemy"))
+        if (!other.CompareTag("Enemy")){
+            return;
+        }
+        else if (other.CompareTag("Enemy"))
         {
             if(other.GetComponentInParent<AIController>() != null)
             {
                 other.GetComponentInParent<AIController>().TakeDamage(damage + Random.Range(2, 10));
                 Debug.Log("Skeleton hit! Remaining health: " + other.GetComponentInParent<AIController>().health);
+                afterHit();
             }
             else if(other.GetComponentInParent<AIControllerKnight>() != null)
             {
                 other.GetComponentInParent<AIControllerKnight>().TakeDamage(damage + Random.Range(2, 10));
                 Debug.Log("Knight hit! Remaining health: " + other.GetComponentInParent<AIControllerKnight>().health);
+                afterHit();
             }
             else if(other.GetComponentInParent<AIControllerBomber>() != null)
             {
                 other.GetComponentInParent<AIControllerBomber>().TakeDamage(damage + Random.Range(2, 10));
                 Debug.Log("Bomber hit! Remaining health: " + other.GetComponentInParent<AIControllerBomber>().health);
+                afterHit();
             }
             else if(other.GetComponentInParent<AIControllerMegumin>() != null)
             {
                 other.GetComponentInParent<AIControllerMegumin>().TakeDamage(damage + Random.Range(2, 10));
                 Debug.Log("Megumin hit! Remaining health: " + other.GetComponentInParent<AIControllerMegumin>().health);
+                afterHit();
             }
             else if(other.GetComponentInParent<AIControllerKudegra>() != null)
             {
                 other.GetComponentInParent<AIControllerKudegra>().TakeDamage(damage + Random.Range(2, 10));
                 Debug.Log("Kudegra hit! Remaining health: " + other.GetComponentInParent<AIControllerKudegra>().health);
+                afterHit();
             }
             
         }
-
-        onCooldown = true;
-        isActive = false;
-        collider.enabled = false;
-        Invoke(nameof(ResetHitbox), cooldown);
     }
 
     void ResetHitbox()
     {
         onCooldown = false;
+    }
+
+    void afterHit()
+    {
+        onCooldown = true;
+            isActive = false;
+            collider.enabled = false;
+            Invoke(nameof(ResetHitbox), cooldown);
     }
 }
