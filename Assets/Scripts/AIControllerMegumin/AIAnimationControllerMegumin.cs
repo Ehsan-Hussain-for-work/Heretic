@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class AIAnimationControllerMegumin : MonoBehaviour
 {
     public Animator animator { get; private set; }
+    public bool isAttacking { get; private set; } = false;
     private AIControllerMegumin aiController;
     private NavMeshAgent agent;
 
@@ -29,24 +30,15 @@ public class AIAnimationControllerMegumin : MonoBehaviour
         animator.SetFloat("CharacterSpeed", speed);
     }
 
-    void HitPlayerUppercut() // Attack Animation Event to check if the player his hit 
+    void AttackStarted() // Attack Animation Event to stop the AI from moving during the attack 
     {
-        GameObject objectHit;
-        if (aiController.CheckHandsCollision(out objectHit, "Player"))
-        {
-            PlayerHealth playerHealth = objectHit.GetComponentInParent<PlayerHealth>();
-            if (playerHealth != null) { playerHealth.TakeDamage(aiController.damage); }
-        }
+        isAttacking = true;
+        aiController.Agent.isStopped = true;
     }
-
-    void HitPlayerKick() // Attack Animation Event to check if the player his hit 
+    void AttackEnded() // Attack Animation Event to start the AI after the attack
     {
-        GameObject objectHit;
-        if (aiController.CheckLegCollision(out objectHit, "Player"))
-        {
-            PlayerHealth playerHealth = objectHit.GetComponentInParent<PlayerHealth>();
-            if (playerHealth != null) { playerHealth.TakeDamage(aiController.damage + 5); }
-        }
+        isAttacking = false;
+        aiController.Agent.isStopped = false;
     }
 
 }

@@ -15,11 +15,6 @@ public class AIControllerMegumin : MonoBehaviour
     public LayerMask PlayerLayer;
     public StateType currentState;
 
-    [Header("Attack Settings")]
-    public Transform leftHandTransform;
-    public Transform rightHandTransform;
-
-    public Transform rightLegTransform;
     [Header("Vision Settings")]
     public float viewDistance = 10f;
     public float viewAngle = 90f;
@@ -112,51 +107,6 @@ public class AIControllerMegumin : MonoBehaviour
         bool recentlySeen = Time.time - lastSeenTime < visionPersistence;
 
         return recentlySeen;
-    }
-
-    public bool CheckHandsCollision(out GameObject collidedObject, string Tag)
-    {
-        // You can define these in AIController (leftHandPoint, rightHandPoint)
-        Transform[] handTransforms = { leftHandTransform, rightHandTransform };
-
-        foreach (Transform hand in handTransforms)
-        {
-            // Overlap check — sphere or capsule works well for melee hitboxes
-            Collider[] hits = Physics.OverlapSphere(hand.position, 2, PlayerLayer);
-
-            foreach (var hit in hits)
-            {
-                if (hit.CompareTag(Tag))
-                {
-                    collidedObject = hit.gameObject;
-                    return true;
-                }
-            }
-        }
-        collidedObject = null;
-        return false;
-    }
-    public bool CheckLegCollision(out GameObject collidedObject, string Tag)
-    {
-        // You can define these in AIController (leftHandPoint, rightHandPoint)
-        Transform[] legTransforms = { rightLegTransform };
-
-        foreach (Transform leg in legTransforms)
-        {
-            // Overlap check — sphere or capsule works well for melee hitboxes
-            Collider[] hits = Physics.OverlapSphere(leg.position, 2, PlayerLayer);
-
-            foreach (var hit in hits)
-            {
-                if (hit.CompareTag(Tag))
-                {
-                    collidedObject = hit.gameObject;
-                    return true;
-                }
-            }
-        }
-        collidedObject = null;
-        return false;
     }
 
     public void TakeDamage(int damage)

@@ -16,10 +16,8 @@ public class AIControllerKudegra : MonoBehaviour
     public StateType currentState;
 
     [Header("Attack Settings")]
-    public Transform hammerTransform;
+    public Collider collider;
 
-
-    public Transform rightLegTransform;
     [Header("Vision Settings")]
     public float viewDistance = 10f;
     public float viewAngle = 90f;
@@ -48,7 +46,8 @@ public class AIControllerKudegra : MonoBehaviour
         }
 
         Agent = GetComponent<NavMeshAgent>();
-        aiAnimationController = GetComponent<AIAnimationControllerKudegra>();;
+        aiAnimationController = GetComponent<AIAnimationControllerKudegra>();
+        collider = GetComponent<SphereCollider>();
 
         // Animator = GetComponent<Animator>(); // Commented out since we're not using animations
 
@@ -115,25 +114,21 @@ public class AIControllerKudegra : MonoBehaviour
         return recentlySeen;
     }
 
-    public bool CheckHammerCollision(out GameObject collidedObject, string Tag)
+    public bool CheckFloorSlamCollision(out Collider collidedObject, string Tag)
     {
-        // You can define these in AIController (leftHandPoint, rightHandPoint)
-        Transform[] hammer = { hammerTransform };
+        
+        // Overlap check — sphere or capsule works well for melee hitboxes
+        Collider[] hits = Physics.OverlapSphere(collider.transform.position, 2, PlayerLayer);
 
-        foreach (Transform h in hammer)
+        foreach (var hit in hits)
         {
-            // Overlap check — sphere or capsule works well for melee hitboxes
-            Collider[] hits = Physics.OverlapSphere(h.position, 2, PlayerLayer);
-
-            foreach (var hit in hits)
+            if (hit.CompareTag(Tag))
             {
-                if (hit.CompareTag(Tag))
-                {
-                    collidedObject = hit.gameObject;
-                    return true;
-                }
+                collidedObject = hit;
+                return true;
             }
         }
+        
         collidedObject = null;
         return false;
     }

@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class AttackStateKudegra : IState
 {
     private AIControllerKudegra aiController;
-    private float attackCooldown = 3f; // seconds between attacks 
+    private float attackCooldown = 7f; // seconds between attacks 
     private float lastAttackTime = -999f;
 
     public StateType Type => StateType.Attack;
@@ -30,8 +30,13 @@ public class AttackStateKudegra : IState
         // If player moves out of attack range, go back to chase 
         if (Vector3.Distance(aiController.transform.position, aiController.Player.position) > aiController.AttackRange)
         {
+            if (aiController.aiAnimationController.isAttacking)
+            {
+               return; 
+            }
+
             aiController.StateMachine.TransitionToState(StateType.Chase);
-            return;
+            return; 
         }
 
         // Limit how often the AI attacks 
@@ -42,8 +47,6 @@ public class AttackStateKudegra : IState
             aiController.aiAnimationController.animator.SetTrigger("doAttack");  
         }
     }
-
-
 
     public void Exit()
     {

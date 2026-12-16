@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class AIAnimationControllerKnight : MonoBehaviour
 {
     public Animator animator { get; private set; }
+    public bool isAttacking { get; private set; } = false;
     private AIControllerKnight aiController;
     private NavMeshAgent agent;
 
@@ -27,5 +28,16 @@ public class AIAnimationControllerKnight : MonoBehaviour
     {
         float speed = agent != null ? agent.velocity.magnitude : 0f;
         animator.SetFloat("CharacterSpeed", speed);
+    }
+
+    void AttackStarted() // Attack Animation Event to stop the AI from moving during the attack 
+    {
+        isAttacking = true;
+        aiController.Agent.isStopped = true;
+    }
+    void AttackEnded() // Attack Animation Event to start the AI after the attack
+    {
+        isAttacking = false;
+        aiController.Agent.isStopped = false;
     }
 }
