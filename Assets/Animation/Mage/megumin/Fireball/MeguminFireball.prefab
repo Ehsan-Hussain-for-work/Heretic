@@ -4908,7 +4908,7 @@ GameObject:
   - component: {fileID: 6336323986980106255}
   - component: {fileID: 4764113466148165002}
   m_Layer: 0
-  m_Name: Fireball
+  m_Name: MeguminFireball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

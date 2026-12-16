@@ -41,4 +41,23 @@ public class AIAnimationControllerMegumin : MonoBehaviour
         aiController.Agent.isStopped = false;
     }
 
+    void FireballSpawn() // Attack Animation Event to spawn the fireball 
+    {
+        if (aiController.Player != null)
+        {
+            Vector3 spawnPosition = transform.position + transform.forward * 1.5f + Vector3.up * 1.5f; //spawn position
+            GameObject fireballPrefab = (GameObject) Resources.Load("MeguminFireball"); // Load the fireball prefab from Resources folder
+            if (fireballPrefab != null)
+            {
+                GameObject fireball = Instantiate(fireballPrefab, spawnPosition, Quaternion.identity);
+                Rigidbody rb = fireball.GetComponent<Rigidbody>();
+                if (rb != null)
+                {
+                    Vector3 direction = (aiController.Player.position - spawnPosition).normalized;
+                    rb.linearVelocity = direction * 10f; 
+                }
+            }
+        }
+    }
+
 }
