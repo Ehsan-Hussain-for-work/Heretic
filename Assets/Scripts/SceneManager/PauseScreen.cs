@@ -1,12 +1,16 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class PauseScreen : MonoBehaviour
 {
-    [SerializeField] private GameObject pauseCanvas;
 
-    private KeyCode pauseKey = KeyCode.Space;
-    bool isPaused = false;
+    [SerializeField] private GameObject pauseCanvas;
+    [SerializeField] private bool canShortcut = true;
+    [SerializeField] private KeyCode pauseKey = KeyCode.Space;
+    private bool isPaused = false;
+    private KeyValuePair<string, string> prevStat = new KeyValuePair<string, string>();
 
     void Start()
     {
@@ -15,13 +19,13 @@ public class PauseScreen : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(pauseKey))
+        if (Input.GetKeyDown(pauseKey) && canShortcut)
         {
-            ShowHidePauseScreen();
+            ShowHideNewScreen(pauseCanvas);
         }
     }
 
-    public void ShowHidePauseScreen()
+    public void ShowHideNewScreen(GameObject pauseCanvas)
     {
         isPaused = !pauseCanvas.activeSelf;
         pauseCanvas.SetActive(isPaused);
