@@ -40,7 +40,7 @@ public class GameOver : MonoBehaviour
     public void MainMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("StartMenu");
+        SceneManager.LoadScene("StartMenuScene");
     }
 
     public void QuitGame()
