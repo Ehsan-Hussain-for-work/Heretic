@@ -68,6 +68,12 @@ public class PlayerSwordHitbox : MonoBehaviour
                 Debug.Log("Kudegra hit! Remaining health: " + other.GetComponentInParent<AIControllerKudegra>().health);
                 afterHit();
             }
+            else if(other.GetComponentInParent<AIControllerUltron>() != null)
+            {
+                other.GetComponentInParent<AIControllerUltron>().TakeDamage(damage + Random.Range(2, 10));
+                Debug.Log("Ultron hit! Remaining health: " + other.GetComponentInParent<AIControllerUltron>().health);
+                afterHit();
+            }
             
         }
     }
