@@ -5,9 +5,9 @@ using UnityEngine.SceneManagement;
 public class AttackStateUltron : IState
 {
     private AIControllerUltron aiController;
-    private float attackCooldown = 7f; // seconds between attacks 
+    private float attackCooldown = 6.5f; // seconds between attacks 
     private float lastAttackTime = -999f;
-
+    private bool attackRequested;
     public StateType Type => StateType.Attack;
 
     public AttackStateUltron(AIControllerUltron aiController)
@@ -18,33 +18,40 @@ public class AttackStateUltron : IState
     public void Enter()
     {
         aiController.Agent.isStopped = true;
+        attackRequested = false;
     }
 
     public void Execute()
     {
-        if (aiController.health <= 0)
-        {
-            aiController.Die();
-        }
+        if (aiController.health <= 0){ aiController.Die(); }
 
-        // If player moves out of attack range, go back to chase 
-        if (Vector3.Distance(aiController.transform.position, aiController.Player.position) > aiController.AttackRange)
-        {
-            if (aiController.aiAnimationController.isAttacking)
-            {
-               return; 
-            }
+        if (aiController.aiAnimationController.isAttacking){ attackRequested = false; return; }
 
-            aiController.StateMachine.TransitionToState(StateType.Chase);
+        if (attackRequested) { 
+            aiController.StateMachine.TransitionToState(StateType.Chase); 
             return; 
         }
-
+    
         // Limit how often the AI attacks 
         if (Time.time - lastAttackTime > attackCooldown)
         {
             lastAttackTime = Time.time;
             
-            aiController.aiAnimationController.animator.SetTrigger("doAttack");  
+            if (aiController.closeRangeAttackCollider.bounds.Contains(aiController.Player.position))
+                aiController.aiAnimationController.animator.SetTrigger(Random.Range(0, 2) == 0 ? "doPunch" : "doKick");
+            else if (aiController.longRangeAttackCollider.bounds.Contains(aiController.Player.position))
+                aiController.aiAnimationController.animator.SetTrigger(Random.Range(0, 2) == 0 ? "doBlast" : "doLaser");
+            else if (aiController.summonRangeAttackCollider.bounds.Contains(aiController.Player.position))
+                aiController.aiAnimationController.animator.SetTrigger("doSummon");
+            else
+            {
+                // If the player is not in any attack range, transition back to Chase state 
+                aiController.StateMachine.TransitionToState(StateType.Chase);
+                return;
+            }
+            
+            aiController.lastAttackTime = Time.time;
+            attackRequested = true;
         }
     }
 

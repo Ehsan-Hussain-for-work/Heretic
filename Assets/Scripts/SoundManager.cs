@@ -8,7 +8,8 @@ public enum SoundType
     Megumin,
     Mesa,
     Player,
-    Music
+    Music,
+    Ultron,
 }
 [RequireComponent(typeof(AudioSource)), ExecuteInEditMode]
 public class SoundManager : MonoBehaviour

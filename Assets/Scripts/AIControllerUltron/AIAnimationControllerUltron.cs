@@ -41,4 +41,29 @@ public class AIAnimationControllerUltron : MonoBehaviour
         isAttacking = false;
         aiController.Agent.isStopped = false;
     }
+
+    void LaserSpawn() // Attack Animation Event to spawn the laser 
+    {
+        if (aiController.Player != null)
+        {
+            Transform cannon = aiController.cannonPrefab.transform; // Adjust the spawn position to be in front of the cannon
+            Vector3 spawnPosition = cannon.position + cannon.forward + Vector3.up * 0.8f + Vector3.left * 0.55f; // Adjust the spawn position to be in front of the cannon and slightly above the ground
+            GameObject laserPrefab = Resources.Load<GameObject>("UltronLaser");
+
+            if (laserPrefab == null) {return;}
+
+            Vector3 target = aiController.Player.position + Vector3.up * 1.5f;
+            Vector3 direction = (target - spawnPosition).normalized;
+            
+            Quaternion rotation = Quaternion.LookRotation(direction) * Quaternion.Euler(90f, 0f, 0f);
+            GameObject laser = Instantiate(laserPrefab, spawnPosition, rotation);
+
+            Rigidbody rb = laser.GetComponent<Rigidbody>();
+            if (rb != null)
+            {
+                rb.linearVelocity = direction * 10f;
+            }
+            
+        }
+    }
 }

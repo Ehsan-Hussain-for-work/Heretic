@@ -21,18 +21,19 @@ public class ChaseStateUltron : IState
             aiController.Die();
         }
 
-        if (!aiController.CanSeePlayer())
+        if (aiController.aiAnimationController.isAttacking)
         {
-            aiController.StateMachine.TransitionToState(StateType.Roaming);
+            aiController.Agent.isStopped = true;
             return;
         }
 
-        if (aiController.IsPlayerInAttackRange())
+        if (aiController.PlayerInAttackRange() && aiController.AbilityCooldownElapsed())
         {
             aiController.StateMachine.TransitionToState(StateType.Attack);
             return;
         }
 
+        aiController.Agent.isStopped = false;
         aiController.Agent.destination = aiController.Player.position;
     }
 

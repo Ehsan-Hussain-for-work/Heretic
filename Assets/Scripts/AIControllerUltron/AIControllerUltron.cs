@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -7,6 +6,8 @@ public class AIControllerUltron : MonoBehaviour
     public NavMeshAgent Agent { get; private set; }
     public StateMachine StateMachine { get; private set; }
     public AIAnimationControllerUltron aiAnimationController { get; private set; }
+
+    private int beatCount = 4;
     // public Animator Animator { get; private set; } // Not needed since we're not using animations
     public Transform Player;
 
@@ -15,6 +16,13 @@ public class AIControllerUltron : MonoBehaviour
     public StateType currentState;
 
     [Header("Attack Settings")]
+    public GameObject cannonPrefab;
+    public Collider closeRangeAttackCollider; 
+    public Collider longRangeAttackCollider; 
+    public Collider summonRangeAttackCollider; 
+    public float attackCooldown = 6.5f; 
+    public float lastAttackTime = -999f; 
+    public bool canSummon = false;
 
 
     [Header("Vision Settings")]
@@ -31,6 +39,8 @@ public class AIControllerUltron : MonoBehaviour
     [Header("Enemy Stats")]
     public int health = 250;
     public bool isDead = false;
+    public bool extraLife = true;
+    public bool canDie = false;
     public int damage = 20;
 
     // Add State Machine code Here
@@ -112,12 +122,14 @@ public class AIControllerUltron : MonoBehaviour
         return recentlySeen;
     }
 
+    public bool AbilityCooldownElapsed() => Time.time - lastAttackTime >= attackCooldown;
+    
 
-    // New method to check if the AI is within attack range
-    public bool IsPlayerInAttackRange()
+    public bool PlayerInAttackRange()
     {
-        float distanceToPlayer = Vector3.Distance(transform.position, Player.position);
-        return distanceToPlayer <= AttackRange;
+        return closeRangeAttackCollider.bounds.Contains(Player.position) ||
+               longRangeAttackCollider.bounds.Contains(Player.position) ||
+               summonRangeAttackCollider.bounds.Contains(Player.position);
     }
 
     public void TakeDamage(int damage)
@@ -150,19 +162,70 @@ public class AIControllerUltron : MonoBehaviour
 
     public void Die()
     {
-        if (isDead)
+        if (isDead) {return;}
+
+        if (extraLife)
+        {
+            isDead = true;
+            Agent.isStopped = true;
+            Agent.ResetPath();
+            Agent.enabled = false;
+
+            aiAnimationController.animator.SetFloat("CharacterSpeed", 0f);
+            aiAnimationController.animator.SetTrigger("doDeath");
+
+            
+            if (beatCount > 0)
+            {
+                InvokeRepeating("PlayDeathSound", 5f, 3f);
+            }
+            return;       
+        }
+
+        if (!extraLife && !aiAnimationController.isAttacking && !canDie)
+        {
+            health = 2500;
+            canDie = true;
+            aiAnimationController.animator.SetTrigger("BackToFighting");
+            Debug.Log("activated fighting mode yeahhhhh!!!");
+            StateMachine.TransitionToState(StateType.Chase);
             return;
+        }
+        
+        if (canDie)
+        {
+            isDead = true;
+            Agent.isStopped = true;
+            Agent.ResetPath();
+            Agent.enabled = false;
 
-        isDead = true;
+            aiAnimationController.animator.SetFloat("CharacterSpeed", 0f);
+            aiAnimationController.animator.SetTrigger("doDeath");
 
-        Agent.isStopped = true;
-        Agent.ResetPath();
-        Agent.enabled = false;
-
-        aiAnimationController.animator.SetFloat("CharacterSpeed", 0f);
-        aiAnimationController.animator.SetTrigger("doDeath");
-
-        Destroy(gameObject, 5f);
+            
+            Destroy(gameObject, 10f);
+        }     
     }
 
+    private void PlayDeathSound()
+    {
+        SoundManager.PlaySound(SoundType.Ultron, 0.2f, 0);
+        beatCount--;
+        Debug.Log("We are herrrreeee in beat count = " + beatCount);
+
+        if (beatCount <= 0)
+        {
+            CancelInvoke("PlayDeathSound");
+            aiAnimationController.animator.SetTrigger("doRevive");
+        }
+    }
+
+    public void Revive()
+    {
+        isDead = false;
+        Agent.enabled = true;
+        Agent.isStopped = false;
+        canSummon = true;
+        extraLife = false;
+    }
 }
