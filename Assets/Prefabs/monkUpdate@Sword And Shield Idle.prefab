@@ -25,12 +25,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 41172959506331805}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0.12024852, y: -0.00000023841858, z: 0.00000010430813, w: 0.99274385}
+  m_LocalPosition: {x: -0.6977849, y: -2.2072783, z: 2.38062}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 9016638989999336847}
+  m_Father: {fileID: 481232894195303404}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2794420246999084484
 MonoBehaviour:
@@ -1335,13 +1335,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2794420246999084484}
         m_TargetAssemblyTypeName: PauseScreen, Assembly-CSharp
-        m_MethodName: MainMenu
-        m_Mode: 1
+        m_MethodName: MenuPopUp
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 3863701781581524272}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -1805,6 +1805,40 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &3493771936452319283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 481232894195303404}
+  m_Layer: 0
+  m_Name: Pause_Menu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &481232894195303404
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3493771936452319283}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 1.7763568e-15, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3011253044397020115}
+  - {fileID: 2117875845395454336}
+  - {fileID: 8446746702603310626}
+  m_Father: {fileID: 1958367415374534421}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3598065631825139954
 GameObject:
   m_ObjectHideFlags: 0
@@ -2386,11 +2420,11 @@ RectTransform:
   - {fileID: 7901406233061804277}
   - {fileID: 3795959155434551832}
   - {fileID: 3250514500040696925}
-  m_Father: {fileID: 3011253044397020115}
+  m_Father: {fileID: 481232894195303404}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 21.47238, y: -4.7429075}
+  m_AnchoredPosition: {x: 0, y: 0.000012397766}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
 --- !u!223 &248064570486385754
@@ -4806,7 +4840,7 @@ GameObject:
   - component: {fileID: 3150377265246726721}
   - component: {fileID: 2360885542781519571}
   m_Layer: 5
-  m_Name: Pause_Screen
+  m_Name: PauseCanvas
   m_TagString: PauseScreen
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4819,7 +4853,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7351308830426752924}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: 1.7763568e-15, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
@@ -4830,8 +4864,7 @@ RectTransform:
   - {fileID: 5109047063079008022}
   - {fileID: 4368004064705123010}
   - {fileID: 5106108807489302058}
-  - {fileID: 2117875845395454336}
-  m_Father: {fileID: 1958367415374534421}
+  m_Father: {fileID: 481232894195303404}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -5631,7 +5664,6 @@ Transform:
   - {fileID: 9192914181899866574}
   - {fileID: 3562870325313441051}
   - {fileID: 1958367415374534421}
-  - {fileID: 8446746702603310626}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &3152983420198795253
@@ -5882,8 +5914,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3011253044397020115}
   - {fileID: 8079522727821661129}
+  - {fileID: 481232894195303404}
   m_Father: {fileID: 9016638989999336847}
   m_LocalEulerAnglesHint: {x: 4.589, y: -13.606, z: 4.569}
 --- !u!20 &7818007504172363792

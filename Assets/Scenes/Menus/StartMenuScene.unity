@@ -1986,7 +1986,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e21b452854fe474c8fd37fcb8decff6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseScreen
-  pauseCanvas: {fileID: 994638479}
+  popupCanvas: {fileID: 0}
   canShortcut: 0
   pauseKey: 32
 --- !u!1 &1723734407
@@ -2346,11 +2346,11 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1713029260}
         m_TargetAssemblyTypeName: PauseScreen, Assembly-CSharp
-        m_MethodName: MainMenu
-        m_Mode: 1
+        m_MethodName: MenuPopUp
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 994638479}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
