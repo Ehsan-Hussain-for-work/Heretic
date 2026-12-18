@@ -1,27 +1,30 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class PauseScreen : MonoBehaviour
 {
-    [SerializeField] private GameObject pauseCanvas;
 
-    private KeyCode pauseKey = KeyCode.Space;
-    bool isPaused = false;
+    [SerializeField] private GameObject popupCanvas;
+    [SerializeField] private bool canShortcut = true;
+    [SerializeField] private KeyCode pauseKey = KeyCode.Space;
+    private bool isPaused = false;
 
     void Start()
     {
-        pauseCanvas.SetActive(false);
+        popupCanvas.SetActive(false);
     }
 
     void Update()
     {
-        if (Input.GetKeyDown(pauseKey))
+        if (Input.GetKeyDown(pauseKey) && canShortcut)
         {
-            ShowHidePauseScreen();
+            GameplayPopUp(popupCanvas);
         }
     }
 
-    public void ShowHidePauseScreen()
+    public void GameplayPopUp(GameObject pauseCanvas)
     {
         isPaused = !pauseCanvas.activeSelf;
         pauseCanvas.SetActive(isPaused);
@@ -30,10 +33,16 @@ public class PauseScreen : MonoBehaviour
         Cursor.visible = isPaused;
     }
 
+    public void MenuPopUp(GameObject pauseCanvas)
+    {
+        isPaused = !pauseCanvas.activeSelf;
+        pauseCanvas.SetActive(isPaused);
+    }
+
     public void MainMenu()
     {
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene("StartMenu");
+        SceneManager.LoadScene("StartMenuScene");
     }
 }

@@ -69,27 +69,36 @@ public class HealthUI : MonoBehaviour
 
     private void UpdateEnemyCount()
     {
-        if (enemyCountText == null) return;
+        // if (enemyCountText == null) return;
 
-        enemyCountTimer -= Time.deltaTime;
-        if (enemyCountTimer > 0f && lastEnemyCount >= 0) return;
-        enemyCountTimer = enemyCountInterval;
+        // enemyCountTimer -= Time.deltaTime;
+        // if (enemyCountTimer > 0f && lastEnemyCount >= 0) return;
+        // enemyCountTimer = enemyCountInterval;
 
-        int count = 0;
+        // int count = 0;
 
-        foreach (var e in FindObjectsByType<AIController>())
-            if (!e.isDead) count++;
+        // foreach (var e in FindObjectsByType<AIController>())
+        //     if (!e.isDead) count++;
 
-        foreach (var e in FindObjectsByType<AIControllerKnight>())
-            if (!e.isDead) count++;
+        // foreach (var e in FindObjectsByType<AIControllerKnight>())
+        //     if (!e.isDead) count++;
 
-        foreach (var e in FindObjectsByType<AIControllerBomber>())
-            if (!e.isDead) count++;
+        // foreach (var e in FindObjectsByType<AIControllerBomber>())
+        //     if (!e.isDead) count++;
 
-        if (count != lastEnemyCount)
+        // if (count != lastEnemyCount)
+        // {
+        //     lastEnemyCount = count;
+        //     enemyCountText.text = $"Enemies Alive: {count}";
+        // }
+
+        if (ScoreManager.Instance.TotalEnemies() == 0)
         {
-            lastEnemyCount = count;
-            enemyCountText.text = $"Enemies Alive: {count}";
+            enemyCountText.text = $"Find the unguarded room";
+        }
+        else
+        {
+            enemyCountText.text = $"Enemies Alive: {ScoreManager.Instance.TotalEnemies()}";
         }
     }
 

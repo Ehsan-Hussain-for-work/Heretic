@@ -82,6 +82,11 @@ public class ScoreManager : MonoBehaviour
     {
         trackingStarted = true;
 
-        Debug.Log("Total num of enemies: " + enemyCount);
+        Debug.Log("Enemies Alive: " + enemyCount);
+    }
+
+    public int TotalEnemies()
+    {
+        return enemyCount;
     }
 }
