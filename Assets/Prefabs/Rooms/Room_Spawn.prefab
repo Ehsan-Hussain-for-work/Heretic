@@ -2543,6 +2543,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6584915555585008381}
     m_Modifications:
+    - target: {fileID: 3748089188516584802, guid: 671e3066659c6da449829c826ad75f98, type: 3}
+      propertyPath: m_CameraType
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6293513151647427415, guid: 671e3066659c6da449829c826ad75f98, type: 3}
       propertyPath: m_IsTrigger
       value: 0
@@ -2551,9 +2555,33 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7818007504172363792, guid: 671e3066659c6da449829c826ad75f98, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7818007504172363792, guid: 671e3066659c6da449829c826ad75f98, type: 3}
+      propertyPath: m_ClearFlags
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7818007504172363792, guid: 671e3066659c6da449829c826ad75f98, type: 3}
+      propertyPath: m_BackGroundColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7818007504172363792, guid: 671e3066659c6da449829c826ad75f98, type: 3}
+      propertyPath: m_BackGroundColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7818007504172363792, guid: 671e3066659c6da449829c826ad75f98, type: 3}
+      propertyPath: m_BackGroundColor.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8532731190546315061, guid: 671e3066659c6da449829c826ad75f98, type: 3}
       propertyPath: m_Name
       value: monkUpdate@Sword And Shield Idle
+      objectReference: {fileID: 0}
+    - target: {fileID: 8730244266704454563, guid: 671e3066659c6da449829c826ad75f98, type: 3}
+      propertyPath: m_TagString
+      value: MainCamera
       objectReference: {fileID: 0}
     - target: {fileID: 9016638989999336847, guid: 671e3066659c6da449829c826ad75f98, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2620,15 +2648,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e21b452854fe474c8fd37fcb8decff6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseScreen
-  pauseCanvas: {fileID: 5891702539827139949}
+  popupCanvas: {fileID: 0}
+  canShortcut: 1
+  pauseKey: 32
 --- !u!4 &5397310387906830206 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9016638989999336847, guid: 671e3066659c6da449829c826ad75f98, type: 3}
-  m_PrefabInstance: {fileID: 4019058391810749169}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &5891702539827139949 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7351308830426752924, guid: 671e3066659c6da449829c826ad75f98, type: 3}
   m_PrefabInstance: {fileID: 4019058391810749169}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4198504915722693187
