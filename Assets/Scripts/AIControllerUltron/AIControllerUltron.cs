@@ -1,5 +1,8 @@
+using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
 public class AIControllerUltron : MonoBehaviour
 {
@@ -23,7 +26,7 @@ public class AIControllerUltron : MonoBehaviour
     public float attackCooldown = 6.5f; 
     public float lastAttackTime = -999f; 
     public bool canSummon = false;
-
+    public GameObject[] minions;
 
     [Header("Vision Settings")]
     public float viewDistance = 10f;
@@ -37,11 +40,16 @@ public class AIControllerUltron : MonoBehaviour
     private float lastSeenTime = -999f;
 
     [Header("Enemy Stats")]
+    public int maxHealth = 3500;
     public int health = 250;
     public bool isDead = false;
     public bool extraLife = true;
     public bool canDie = false;
     public int damage = 20;
+
+    [Header("Voicelines")]
+    public bool introVoiceLinePlayed = false;
+    public bool halfDeathVoiceLinePlayed = false;
 
     // Add State Machine code Here
     void Start()
@@ -74,6 +82,18 @@ public class AIControllerUltron : MonoBehaviour
         {
             StateMachine.Update();
             currentState = StateMachine.GetCurrentStateType();
+        }
+
+        if (health == 3500 && introVoiceLinePlayed == false)
+        { 
+            introVoiceLinePlayed = true;
+            SoundManager.PlaySound(SoundType.Ultron, 0.2f, 1);
+        }
+
+        if (health <= (maxHealth / 2) && halfDeathVoiceLinePlayed == false)
+        { 
+            halfDeathVoiceLinePlayed = true;
+            SoundManager.PlaySound(SoundType.Ultron, 0.2f, 2);
         }
     }
 
@@ -201,9 +221,10 @@ public class AIControllerUltron : MonoBehaviour
 
             aiAnimationController.animator.SetFloat("CharacterSpeed", 0f);
             aiAnimationController.animator.SetTrigger("doDeath");
+            SoundManager.PlaySound(SoundType.Ultron, 0.2f, 3);
 
             
-            Destroy(gameObject, 10f);
+            Destroy(gameObject, 15f);
         }     
     }
 
@@ -216,6 +237,7 @@ public class AIControllerUltron : MonoBehaviour
         if (beatCount <= 0)
         {
             CancelInvoke("PlayDeathSound");
+            SoundManager.PlaySound(SoundType.Ultron, 0.2f, 4);
             aiAnimationController.animator.SetTrigger("doRevive");
         }
     }
@@ -227,5 +249,18 @@ public class AIControllerUltron : MonoBehaviour
         Agent.isStopped = false;
         canSummon = true;
         extraLife = false;
+    }
+
+    public void SummonMinion()
+    {
+        GameObject mob = minions[Random.Range(0,5)];
+
+        Vector3 spawnPosition = new Vector3(Random.Range(this.transform.position.x - 10, this.transform.position.x + 10), 0, Random.Range(this.transform.position.z - 10, this.transform.position.z + 10));
+
+        Instantiate(mob, spawnPosition, Quaternion.identity);
+
+        int summonChoice = Random.Range(0,2);
+        SoundManager.PlaySound(SoundType.Ultron, 0.2f , Random.Range(0, 2) == 0 ? 5 : 6);
+        
     }
 }

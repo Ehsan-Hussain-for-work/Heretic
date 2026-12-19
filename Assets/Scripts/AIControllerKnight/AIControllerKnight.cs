@@ -153,6 +153,8 @@ public class AIControllerKnight : MonoBehaviour
 
         health -= damage;
 
+        SoundManager.PlaySound(SoundType.Knight, 0.2f, Random.Range(0,1) == 0 ? 0 : 1);
+
         Debug.Log("Enemy Health: " + health);
 
         if (health <= 0)

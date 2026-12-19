@@ -93,9 +93,8 @@ public class AIControllerBomber : MonoBehaviour
             if (bombTimer <= 0f)
             {
                 aiAnimationController.animator.SetTrigger("doExplosion");
-                Agent.isStopped = true;
-
                 explosionEffect.Play();
+                Agent.isStopped = true;
                 Destroy(gameObject, 1.5f); // Destroy the bomber after 1.5 second
             }
         }
@@ -105,8 +104,6 @@ public class AIControllerBomber : MonoBehaviour
         }
     }
 
-
-    // 
     public bool CanSeePlayer()
     {
         if (Player == null)
@@ -200,6 +197,7 @@ public class AIControllerBomber : MonoBehaviour
 
         health -= damage;
 
+        SoundManager.PlaySound(SoundType.Bomber, 0.2f, 0);
         Debug.Log("Enemy Health: " + health);
 
         if (health <= 0)

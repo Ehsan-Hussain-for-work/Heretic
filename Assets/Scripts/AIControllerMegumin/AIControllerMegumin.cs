@@ -116,6 +116,7 @@ public class AIControllerMegumin : MonoBehaviour
 
         health -= damage;
 
+        SoundManager.PlaySound(SoundType.Megumin, 0.2f, 0);
         Debug.Log("Enemy Health: " + health);
 
         if (health <= 0)

@@ -148,6 +148,7 @@ public class AIControllerKudegra : MonoBehaviour
 
         health -= damage;
 
+        SoundManager.PlaySound(SoundType.Mesa, 0.2f, 0);
         Debug.Log("Enemy Health: " + health);
 
         if (health <= 0)

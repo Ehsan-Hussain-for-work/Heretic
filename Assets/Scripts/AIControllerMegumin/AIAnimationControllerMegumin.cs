@@ -49,6 +49,7 @@ public class AIAnimationControllerMegumin : MonoBehaviour
             GameObject fireballPrefab = (GameObject) Resources.Load("MeguminFireball"); // Load the fireball prefab from Resources folder
             if (fireballPrefab != null)
             {
+                SoundManager.PlaySound(SoundType.Megumin, 0.2f, 1);
                 GameObject fireball = Instantiate(fireballPrefab, spawnPosition, Quaternion.identity);
                 Rigidbody rb = fireball.GetComponent<Rigidbody>();
                 if (rb != null)

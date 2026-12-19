@@ -51,4 +51,9 @@ public class AIAnimationControllerBomber : MonoBehaviour
         return false;
     }
 
+    void PlayExplosion()
+    {
+        SoundManager.PlaySound(SoundType.Bomber, 0.2f, 1);     
+    }
+
 }

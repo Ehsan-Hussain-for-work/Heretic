@@ -63,6 +63,7 @@ public class AIAnimationControllerUltron : MonoBehaviour
             {
                 rb.linearVelocity = direction * 10f;
             }
+            Destroy(laser, 4f);
             
         }
     }

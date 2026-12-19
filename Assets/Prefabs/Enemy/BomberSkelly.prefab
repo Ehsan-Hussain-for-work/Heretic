@@ -17186,7 +17186,7 @@ Transform:
   m_GameObject: {fileID: 7234528617061261170}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.8, y: -0.0000002319149, z: -26.34}
+  m_LocalPosition: {x: 2.06, y: -0.0000002319149, z: -25.31}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17256,7 +17256,7 @@ NavMeshAgent:
   m_Height: 2.3
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
+  m_ObstacleAvoidanceType: 0
 --- !u!114 &2281178218555096524
 MonoBehaviour:
   m_ObjectHideFlags: 0
