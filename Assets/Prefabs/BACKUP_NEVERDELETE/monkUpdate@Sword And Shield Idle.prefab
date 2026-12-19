@@ -208,9 +208,19 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "- WASD to move around\n- left mouse click to attack\n- right mouse click
-    to block\n- Spacebar to pause/unpause\n- [] to ABILITY\n- [] to ABILITY \n- []
-    to ABILITY"
+  m_text: '- WASD to move around
+
+    - left mouse click to attack
+
+    - right mouse
+    click to block
+
+    - Spacebar to pause/unpause
+
+    - E to use ability
+
+    -
+    Scroll wheel to switch ability'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -889,8 +899,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 100, y: 165}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 200, y: 165}
+  m_SizeDelta: {x: 400, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5053238313223789126
 CanvasRenderer:
@@ -1381,8 +1391,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 100, y: 125}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 200, y: 125}
+  m_SizeDelta: {x: 400, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3995187756222415351
 CanvasRenderer:
@@ -2042,8 +2052,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 100, y: 205}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 200, y: 205}
+  m_SizeDelta: {x: 400, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6871407267397487094
 CanvasRenderer:
@@ -5641,6 +5651,8 @@ GameObject:
   - component: {fileID: 4943310191722340344}
   - component: {fileID: 6518665834611634738}
   - component: {fileID: 2232171987465844675}
+  - component: {fileID: 4120077315520981101}
+  - component: {fileID: 4120077315520981102}
   m_Layer: 3
   m_Name: monkUpdate@Sword And Shield Idle
   m_TagString: Player
@@ -5849,6 +5861,61 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   maxHealth: 100
   blockAngle: 120
+--- !u!114 &4120077315520981101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8532731190546315061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 640efb17498d4d8c93116919411e1545, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
+  castKey: 101
+  scrollDelay: 0.12
+  castHeight: 1.5
+  fireballCooldown: 4
+  fireballDamage: 40
+  fireballSplashDamage: 20
+  fireballSplashRadius: 3
+  fireballSpeed: 18
+  fireballRadius: 0.3
+  fireballRange: 40
+  explosionPrefab: {fileID: 7659107282116172229, guid: c8f8c3b3a8d249e4eb603f80f5ed7150, type: 3}
+  explosionScale: 0.5
+  dashCooldown: 3
+  dashDistance: 6
+  dashSpeed: 30
+  drainCooldown: 10
+  drainDamage: 30
+  drainHeal: 30
+  drainRange: 8
+  drainRadius: 0.3
+  glowMaterial: {fileID: 2100000, guid: a4ae1b59b6f04a90b762d41fa3443859, type: 2}
+  fireballColor: {r: 1, g: 0.4, b: 0.05, a: 1}
+  dashColor: {r: 1, g: 1, b: 1, a: 1}
+  drainColor: {r: 0.7, g: 0.02, b: 0.1, a: 1}
+--- !u!114 &4120077315520981102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8532731190546315061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a361f7d5889544029184a4b16167b71b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityUI
+  slots:
+  - {fileID: 2824401424531300896}
+  - {fileID: 2284866665083823365}
+  - {fileID: 7085684399707948497}
+  selectedColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  lockedColor: {r: 1, g: 1, b: 1, a: 0.35}
 --- !u!1 &8697597007457208354
 GameObject:
   m_ObjectHideFlags: 0
