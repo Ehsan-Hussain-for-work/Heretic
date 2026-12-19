@@ -141,6 +141,7 @@ GameObject:
   - component: {fileID: 3494799577188108852}
   - component: {fileID: 8102000004385807624}
   - component: {fileID: 2073176924308009625}
+  - component: {fileID: 7258167984872376453}
   m_Layer: 7
   m_Name: Knight
   m_TagString: Enemy
@@ -279,6 +280,18 @@ CapsuleCollider:
   m_Height: 7
   m_Direction: 1
   m_Center: {x: 0, y: 3, z: 0}
+--- !u!114 &7258167984872376453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218201821910153263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba5db4ae197777541a86eda594f77139, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCounter
 --- !u!1 &1633701963685064837
 GameObject:
   m_ObjectHideFlags: 0

@@ -5305,6 +5305,7 @@ GameObject:
   - component: {fileID: 4097898484730337964}
   - component: {fileID: 8950975989469720773}
   - component: {fileID: 4048797209761999308}
+  - component: {fileID: 6615708421131021336}
   m_Layer: 7
   m_Name: Megumin
   m_TagString: Enemy
@@ -5440,6 +5441,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ace48c4e7cacc944584bd9673c79b13b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIAnimationControllerMegumin
+--- !u!114 &6615708421131021336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5739346416302474673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba5db4ae197777541a86eda594f77139, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCounter
 --- !u!1 &5741142205233375081
 GameObject:
   m_ObjectHideFlags: 0

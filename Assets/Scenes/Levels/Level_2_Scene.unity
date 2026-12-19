@@ -229,6 +229,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGenerator
   entrance: {fileID: 8909904628086460913, guid: 6aee2c4c7161626469212c1ad09f8d74, type: 3}
   rooms:
+  - {fileID: 8909904628086460913, guid: a0ff05909a123f24d9d4ba30e9ba2c42, type: 3}
+  - {fileID: 8909904628086460913, guid: adef35d64ac468a45b88776b8dc49215, type: 3}
+  - {fileID: 8909904628086460913, guid: b75885c09ae9c4b419c262e7004db703, type: 3}
+  - {fileID: 8909904628086460913, guid: 49d349dec6666a342b2b328679f7d196, type: 3}
   - {fileID: 8909904628086460913, guid: 56516e968b69dd94db3284b58ab756bf, type: 3}
   - {fileID: 8909904628086460913, guid: 98dc987920c5c2e41906898cb712d634, type: 3}
   - {fileID: 8909904628086460913, guid: e2f7bbeaa15ccf8458a48b6bc19b9fc1, type: 3}
