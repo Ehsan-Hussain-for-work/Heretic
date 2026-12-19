@@ -239,7 +239,7 @@ MonoBehaviour:
   - {fileID: 8909904628086460913, guid: 7a78c2dc6afa98742a269c5ff88c4ff5, type: 3}
   - {fileID: 8909904628086460913, guid: 49d349dec6666a342b2b328679f7d196, type: 3}
   finalRoom: {fileID: 8909904628086460913, guid: 210f65c1ad26a094989724dffab18950, type: 3}
-  RoomNum: 20
+  RoomNum: 1
   roomsLM:
     serializedVersion: 2
     m_Bits: 64
