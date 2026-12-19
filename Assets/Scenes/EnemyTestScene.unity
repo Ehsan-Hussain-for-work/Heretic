@@ -565,25 +565,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5424581525811025319, guid: 671e3066659c6da449829c826ad75f98, type: 3}
-      propertyPath: m_Size.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5424581525811025319, guid: 671e3066659c6da449829c826ad75f98, type: 3}
-      propertyPath: m_Size.y
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5424581525811025319, guid: 671e3066659c6da449829c826ad75f98, type: 3}
-      propertyPath: m_Size.z
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 8532731190546315061, guid: 671e3066659c6da449829c826ad75f98, type: 3}
       propertyPath: m_Name
       value: monkUpdate@Sword And Shield Idle
-      objectReference: {fileID: 0}
-    - target: {fileID: 8759089062428142917, guid: 671e3066659c6da449829c826ad75f98, type: 3}
-      propertyPath: damage
-      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 9016638989999336847, guid: 671e3066659c6da449829c826ad75f98, type: 3}
       propertyPath: m_LocalPosition.x
@@ -628,10 +612,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8532731190546315061, guid: 671e3066659c6da449829c826ad75f98, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1731558910}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 671e3066659c6da449829c826ad75f98, type: 3}
 --- !u!1001 &701989103
 PrefabInstance:
@@ -739,23 +720,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1731558899 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8532731190546315061, guid: 671e3066659c6da449829c826ad75f98, type: 3}
-  m_PrefabInstance: {fileID: 485252773}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1731558910
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1731558899}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed64f5f96d3e86a428784940c876346a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1001 &658525585035635048
 PrefabInstance:
   m_ObjectHideFlags: 0
