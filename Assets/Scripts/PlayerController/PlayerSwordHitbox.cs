@@ -33,43 +33,61 @@ public class PlayerSwordHitbox : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (!isActive || (other is SphereCollider || other is BoxCollider))
-        {
+        if (!other.CompareTag("Enemy")){
             return;
         }
-
-        AIController enemy = other.GetComponentInParent<AIController>();
-        AIControllerBomber bomber = other.GetComponentInParent<AIControllerBomber>();
-        AIControllerKnight knight = other.GetComponentInParent<AIControllerKnight>();
-
-        if (enemy != null)
+        else if (other.CompareTag("Enemy"))
         {
-            enemy.TakeDamage(damage + Random.Range(2, 10));
-            Debug.Log("Enemy hit! Remaining health: " + enemy.health);
+            if(other.GetComponentInParent<AIController>() != null)
+            {
+                other.GetComponentInParent<AIController>().TakeDamage(damage + Random.Range(2, 10));
+                Debug.Log("Skeleton hit! Remaining health: " + other.GetComponentInParent<AIController>().health);
+                afterHit();
+            }
+            else if(other.GetComponentInParent<AIControllerKnight>() != null)
+            {
+                other.GetComponentInParent<AIControllerKnight>().TakeDamage(damage + Random.Range(2, 10));
+                Debug.Log("Knight hit! Remaining health: " + other.GetComponentInParent<AIControllerKnight>().health);
+                afterHit();
+            }
+            else if(other.GetComponentInParent<AIControllerBomber>() != null)
+            {
+                other.GetComponentInParent<AIControllerBomber>().TakeDamage(damage + Random.Range(2, 10));
+                Debug.Log("Bomber hit! Remaining health: " + other.GetComponentInParent<AIControllerBomber>().health);
+                afterHit();
+            }
+            else if(other.GetComponentInParent<AIControllerMegumin>() != null)
+            {
+                other.GetComponentInParent<AIControllerMegumin>().TakeDamage(damage + Random.Range(2, 10));
+                Debug.Log("Megumin hit! Remaining health: " + other.GetComponentInParent<AIControllerMegumin>().health);
+                afterHit();
+            }
+            else if(other.GetComponentInParent<AIControllerKudegra>() != null)
+            {
+                other.GetComponentInParent<AIControllerKudegra>().TakeDamage(damage + Random.Range(2, 10));
+                Debug.Log("Kudegra hit! Remaining health: " + other.GetComponentInParent<AIControllerKudegra>().health);
+                afterHit();
+            }
+            else if(other.GetComponentInParent<AIControllerUltron>() != null)
+            {
+                other.GetComponentInParent<AIControllerUltron>().TakeDamage(damage + Random.Range(2, 10));
+                Debug.Log("Ultron hit! Remaining health: " + other.GetComponentInParent<AIControllerUltron>().health);
+                afterHit();
+            }
+            
         }
-        else if (bomber != null)
-        {
-            bomber.TakeDamage(damage + Random.Range(2, 10));
-            Debug.Log("Bomber hit! Remaining health: " + bomber.health);
-        }
-        else if (knight != null)
-        {
-            knight.TakeDamage(damage + Random.Range(2, 10));
-            Debug.Log("Knight hit! Remaining health: " + knight.health);
-        }
-        else
-        {
-            return;
-        }
-
-        onCooldown = true;
-        isActive = false;
-        collider.enabled = false;
-        Invoke(nameof(ResetHitbox), cooldown);
     }
 
     void ResetHitbox()
     {
         onCooldown = false;
+    }
+
+    void afterHit()
+    {
+        onCooldown = true;
+            isActive = false;
+            collider.enabled = false;
+            Invoke(nameof(ResetHitbox), cooldown);
     }
 }

@@ -166,6 +166,8 @@ public class AIController : MonoBehaviour
 
         health -= damage;
 
+        SoundManager.PlaySound(SoundType.Skeleton, 0.2f, 0);
+
         Debug.Log("Enemy Health: " + health);
 
         if (health <= 0)

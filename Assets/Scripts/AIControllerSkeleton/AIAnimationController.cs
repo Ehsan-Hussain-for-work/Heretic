@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class AIAnimationController : MonoBehaviour
 {
     public Animator animator { get; private set; }
+    public bool isAttacking { get; private set; } = false;
     private AIController aiController;
     private NavMeshAgent agent;
 
@@ -47,6 +48,17 @@ public class AIAnimationController : MonoBehaviour
             PlayerHealth playerHealth = objectHit.GetComponentInParent<PlayerHealth>();
             if (playerHealth != null) { playerHealth.TakeDamage(aiController.damage + 5, transform); }
         }
+    }
+
+    void AttackStarted() // Attack Animation Event to stop the AI from moving during the attack 
+    {
+        isAttacking = true;
+        aiController.Agent.isStopped = true;
+    }
+    void AttackEnded() // Attack Animation Event to start the AI after the attack
+    {
+        isAttacking = false;
+        aiController.Agent.isStopped = false;
     }
 
 }

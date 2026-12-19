@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class AttackState : IState
 {
     private AIController aiController;
-    private float attackCooldown = 3f; // seconds between attacks 
+    private float attackCooldown = 5f; // seconds between attacks 
     private float lastAttackTime = -999f;
 
     public StateType Type => StateType.Attack;
@@ -30,8 +30,13 @@ public class AttackState : IState
         // If player moves out of attack range, go back to chase 
         if (Vector3.Distance(aiController.transform.position, aiController.Player.position) > aiController.AttackRange)
         {
+            if (aiController.aiAnimationController.isAttacking)
+            {
+               return; 
+            }
+
             aiController.StateMachine.TransitionToState(StateType.Chase);
-            return;
+            return; 
         }
 
         // Limit how often the AI attacks 
@@ -40,14 +45,15 @@ public class AttackState : IState
             lastAttackTime = Time.time;
             
             int num = Random.Range(0, 2); // Randomly choose between kick and punch
+            Debug.Log("num = " + num);
 
             if (num == 0)
             {
-                aiController.aiAnimationController.animator.SetTrigger("doKick");                
+                aiController.aiAnimationController.animator.SetTrigger("doAttack");               
             }
             else
             {
-                aiController.aiAnimationController.animator.SetTrigger("doAttack");            
+                aiController.aiAnimationController.animator.SetTrigger("doKick");          
             }
         }
     }

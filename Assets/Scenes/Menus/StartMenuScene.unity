@@ -2779,19 +2779,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '- WASD to move around
-
-    - Left mouse click to attack
-
-    - Right mouse
-    click to block
-
-    - Spacebar to pause/unpause
-
-    - E uses any special ability
-
-    -
-    Mouse scroll wheel to select another ability'
+  m_text: "- WASD to move around\n- left mouse click to attack\n- right mouse click
+    to block\n- Spacebar to pause/unpause\n- E to use ability\n- Scroll
+    wheel to switch ability"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

@@ -33,6 +33,10 @@ public class PlayerController : MonoBehaviour
     private float blockCooldown = 2f;
     private float blockCooldownTimer;
 
+    private Vector3 dashDirection;
+    private float dashSpeed;
+    private float dashDistanceLeft;
+
     private bool isGrounded;
     private bool jumpRequested;
 
@@ -49,6 +53,8 @@ public class PlayerController : MonoBehaviour
     public bool BlockActive => blockActive;
     public bool SwordActive => swordActive;
     public bool IsBlocking => blockTimer > 0;
+    public bool IsBusy => blockTimer > 0 || swordTimer > 0;
+    public bool IsDashing => dashDistanceLeft > 0;
     public float BlockCooldownRemaining => blockCooldownTimer;
     public float BlockCooldown => blockCooldown;
     void Start()
@@ -88,7 +94,7 @@ public class PlayerController : MonoBehaviour
         if (blockActive && swordActive)
             return;
 
-        bool busy = blockTimer > 0 || swordTimer > 0;
+        bool busy = IsBusy;
 
         if (blockActive && !busy && blockCooldownTimer <= 0)
         {
@@ -140,8 +146,29 @@ public class PlayerController : MonoBehaviour
         HandleCombat();
     }
 
+    // Moves the player in a straight line, passing through enemies.
+    // The caller checks that the path is clear of walls.
+    public void StartDash(Vector3 direction, float distance, float speed)
+    {
+        dashDirection = direction;
+        dashDistanceLeft = distance;
+        dashSpeed = speed;
+        rb.excludeLayers = enemyLayer;
+    }
+
     void FixedUpdate()
     {
+        if (IsDashing)
+        {
+            // Shorten the last step so the dash never overshoots
+            float step = Mathf.Min(dashSpeed * Time.fixedDeltaTime, dashDistanceLeft);
+            rb.linearVelocity = dashDirection * (step / Time.fixedDeltaTime);
+            dashDistanceLeft -= step;
+            return;
+        }
+
+        if (rb.excludeLayers != 0) rb.excludeLayers = 0; // the dash just ended
+
         float h = Input.GetAxis("Horizontal");
         float v = Input.GetAxis("Vertical");
 

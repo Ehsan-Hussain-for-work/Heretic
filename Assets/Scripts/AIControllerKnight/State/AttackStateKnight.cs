@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class AttackStateKnight : IState
 {
     private AIControllerKnight aiController;
-    private float attackCooldown = 3f; // seconds between attacks 
+    private float attackCooldown = 5f; // seconds between attacks 
     private float lastAttackTime = -999f;
 
     public StateType Type => StateType.Attack;
@@ -30,8 +30,13 @@ public class AttackStateKnight : IState
         // If player moves out of attack range, go back to chase 
         if (Vector3.Distance(aiController.transform.position, aiController.Player.position) > aiController.AttackRange)
         {
+            if (aiController.aiAnimationController.isAttacking)
+            {
+               return; 
+            }
+
             aiController.StateMachine.TransitionToState(StateType.Chase);
-            return;
+            return; 
         }
 
         // Limit how often the AI attacks 
