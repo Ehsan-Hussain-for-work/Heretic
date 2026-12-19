@@ -33,7 +33,7 @@ public class PlayerAbilities : MonoBehaviour
     [SerializeField] private GameObject explosionPrefab;
     [SerializeField] private float explosionScale = 0.5f;
 
-    [Header("Shadow Dash")]
+    [Header("Light Dash")]
     [SerializeField] private float dashCooldown = 3f;
     [SerializeField] private float dashDistance = 6f;
     [SerializeField] private float dashSpeed = 30f;

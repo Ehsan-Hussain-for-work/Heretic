@@ -20,6 +20,15 @@ public static class AbilityTargeting
         AIControllerKnight knight = collider.GetComponentInParent<AIControllerKnight>();
         if (knight != null) return knight.isDead ? null : knight;
 
+        AIControllerMegumin megumin = collider.GetComponentInParent<AIControllerMegumin>();
+        if (megumin != null) return megumin.isDead ? null : megumin;
+
+        AIControllerKudegra kudegra = collider.GetComponentInParent<AIControllerKudegra>();
+        if (kudegra != null) return kudegra.isDead ? null : kudegra;
+
+        AIControllerUltron ultron = collider.GetComponentInParent<AIControllerUltron>();
+        if (ultron != null) return ultron.isDead ? null : ultron;
+
         return null;
     }
 
@@ -28,6 +37,9 @@ public static class AbilityTargeting
         if (enemy is AIController skeleton) skeleton.TakeDamage(damage);
         else if (enemy is AIControllerBomber bomber) bomber.TakeDamage(damage);
         else if (enemy is AIControllerKnight knight) knight.TakeDamage(damage);
+        else if (enemy is AIControllerMegumin megumin) megumin.TakeDamage(damage);
+        else if (enemy is AIControllerKudegra kudegra) kudegra.TakeDamage(damage);
+        else if (enemy is AIControllerUltron ultron) ultron.TakeDamage(damage);
     }
 
     // Sweeps a sphere forward and returns true if it hit an enemy or something solid.
