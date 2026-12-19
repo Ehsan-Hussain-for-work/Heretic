@@ -2912,8 +2912,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   visionPersistence: 0.5
-  maxHealth: 3500
-  health: 3500
+  maxHealth: 1750
+  health: 1750
   isDead: 0
   extraLife: 1
   canDie: 0

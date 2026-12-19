@@ -40,7 +40,7 @@ public class AIControllerUltron : MonoBehaviour
     private float lastSeenTime = -999f;
 
     [Header("Enemy Stats")]
-    public int maxHealth = 3500;
+    public int maxHealth = 1750;
     public int health = 250;
     public bool isDead = false;
     public bool extraLife = true;
@@ -84,7 +84,7 @@ public class AIControllerUltron : MonoBehaviour
             currentState = StateMachine.GetCurrentStateType();
         }
 
-        if (health == 3500 && introVoiceLinePlayed == false)
+        if (health == maxHealth && introVoiceLinePlayed == false)
         { 
             introVoiceLinePlayed = true;
             SoundManager.PlaySound(SoundType.Ultron, 0.2f, 1);
@@ -204,7 +204,7 @@ public class AIControllerUltron : MonoBehaviour
 
         if (!extraLife && !aiAnimationController.isAttacking && !canDie)
         {
-            health = 2500;
+            health = maxHealth - 500;
             canDie = true;
             aiAnimationController.animator.SetTrigger("BackToFighting");
             Debug.Log("activated fighting mode yeahhhhh!!!");
