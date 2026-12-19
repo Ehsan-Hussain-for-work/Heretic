@@ -4,6 +4,11 @@ public class EnemyCounter : MonoBehaviour
 {
     private bool died = false;
 
+    void Awake()
+    {
+        ScoreManager.Instance.AddEnemy();
+    }
+
     public void OnDestroy()
     {
         if (died)

@@ -107,10 +107,8 @@ public class DungeonPart : MonoBehaviour
 
         foreach (Transform child in children)
         {
-            if (child.CompareTag("Enemy"))
+            if (!child.CompareTag("PauseScreen"))
             {
-                ScoreManager.Instance.AddEnemy();
-
                 child.gameObject.SetActive(true);
             }
         }
