@@ -21,7 +21,7 @@ public class AIControllerBomber : MonoBehaviour
     public Collider bombAreaCollider;
     public Collider explosionField;
     public ParticleSystem explosionEffect;
-    public float bombTimer = 3f; 
+    public float bombTimer = 3f;
     public Boolean insideRange = false;
     public int hitCount = 0;
 
@@ -56,14 +56,14 @@ public class AIControllerBomber : MonoBehaviour
         aiAnimationController = GetComponent<AIAnimationControllerBomber>();
         // Animator = GetComponent<Animator>(); // Commented out since we're not using animations
 
-                 StateMachine = new StateMachine();
+        StateMachine = new StateMachine();
         StateMachine.AddState(new IdleStateBomber(this));
         StateMachine.AddState(new RoamingStateBomber(this));
         StateMachine.AddState(new ChaseStateBomber(this));
-        StateMachine.AddState(new AttackStateBomber(this)); 
+        StateMachine.AddState(new AttackStateBomber(this));
 
         StateMachine.TransitionToState(StateType.Idle);
-        
+
         explosionEffect.Pause();
     }
 
@@ -78,7 +78,7 @@ public class AIControllerBomber : MonoBehaviour
         if (aiAnimationController.IsPlayerInsideRange() && !isDead)
         {
             insideRange = true;
-        } 
+        }
         else
         {
             insideRange = false;
@@ -139,7 +139,7 @@ public class AIControllerBomber : MonoBehaviour
                 return true;
             }
         }
-    
+
 
         // If recently seen, still count as visible
         bool recentlySeen = Time.time - lastSeenTime < visionPersistence;
@@ -244,5 +244,4 @@ public class AIControllerBomber : MonoBehaviour
 
         Destroy(gameObject, 5f);
     }
-
 }

@@ -22,7 +22,7 @@ public class WeaponHitBox : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
-            if (playerHealth != null) { playerHealth.TakeDamage(damage); }
+            if (playerHealth != null) { playerHealth.TakeDamage(damage, transform); }
 
             // Here you can add code to apply damage to the player
             isActive = false;

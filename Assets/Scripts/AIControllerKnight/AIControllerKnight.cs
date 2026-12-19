@@ -48,7 +48,7 @@ public class AIControllerKnight : MonoBehaviour
         }
 
         Agent = GetComponent<NavMeshAgent>();
-        aiAnimationController = GetComponent<AIAnimationControllerKnight>();;
+        aiAnimationController = GetComponent<AIAnimationControllerKnight>(); ;
 
         // Animator = GetComponent<Animator>(); // Commented out since we're not using animations
 
@@ -107,7 +107,7 @@ public class AIControllerKnight : MonoBehaviour
                 return true;
             }
         }
-    
+
 
         // If recently seen, still count as visible
         bool recentlySeen = Time.time - lastSeenTime < visionPersistence;
