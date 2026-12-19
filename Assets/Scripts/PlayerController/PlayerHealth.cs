@@ -12,14 +12,24 @@ public class PlayerHealth : MonoBehaviour
     public float LastBlockedTime { get; private set; } = -999f;
     private PlayerController controller;
 
+    // Shadow Dash makes the player immune while it lasts
+    private bool IsInvulnerable => controller != null && controller.IsDashing;
+
     void Start()
     {
         health = maxHealth;
         controller = GetComponent<PlayerController>();
     }
 
+    public void Heal(int amount)
+    {
+        health = Mathf.Min(health + amount, maxHealth);
+    }
+
     public void TakeDamage(int damage, Transform attacker)
     {
+        if (IsInvulnerable) return;
+
         if (attacker != null && controller != null && controller.IsBlocking)
         {
             Vector3 toAttacker = attacker.position - transform.position;
@@ -37,6 +47,8 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (IsInvulnerable) return;
+
         health -= damage;
 
         Debug.Log("Player Health: " + health);
