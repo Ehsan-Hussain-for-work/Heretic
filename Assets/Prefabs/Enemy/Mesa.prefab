@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 9073251334552233619}
   - component: {fileID: 5954660622601336303}
   - component: {fileID: 2934822365802387806}
+  - component: {fileID: 476852087172536342}
   m_Layer: 0
   m_Name: Mesa
   m_TagString: Untagged
@@ -174,6 +175,18 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 2
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &476852087172536342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354530883513906670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba5db4ae197777541a86eda594f77139, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCounter
 --- !u!1 &451640745669255626
 GameObject:
   m_ObjectHideFlags: 0

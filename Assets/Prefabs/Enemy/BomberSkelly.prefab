@@ -17170,6 +17170,7 @@ GameObject:
   - component: {fileID: 5109130404397481447}
   - component: {fileID: 3608153647700367655}
   - component: {fileID: 6731209694466996190}
+  - component: {fileID: 2878525292681889830}
   m_Layer: 7
   m_Name: BomberSkelly
   m_TagString: Untagged
@@ -17349,6 +17350,18 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 5
   m_Center: {x: 0, y: 1.5, z: 0}
+--- !u!114 &2878525292681889830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7234528617061261170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba5db4ae197777541a86eda594f77139, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCounter
 --- !u!1 &7361982810298388989
 GameObject:
   m_ObjectHideFlags: 0

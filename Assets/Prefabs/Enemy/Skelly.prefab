@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5443889073869118326}
   - component: {fileID: 8828360849780428020}
   - component: {fileID: 3503808367775803863}
+  - component: {fileID: 3623869038247515698}
   m_Layer: 7
   m_Name: Skelly
   m_TagString: Enemy
@@ -169,6 +170,18 @@ CapsuleCollider:
   m_Height: 3
   m_Direction: 1
   m_Center: {x: 0, y: 1.7, z: 0}
+--- !u!114 &3623869038247515698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15151709475740083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba5db4ae197777541a86eda594f77139, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCounter
 --- !u!1 &174844258590382562
 GameObject:
   m_ObjectHideFlags: 0
